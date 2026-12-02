@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EIGRP Query Topology</title>
+<style>
+/* Layout: single reading column; each section = caption + full-width diagram panel. Signal colors: Query amber, Reply green, Active coral, suppressed violet. */
+:root{
+  --bg:#f4f6f8; --panel:#ffffff; --fg:#17202a; --muted:#5b6876; --line:#c9d2db; --grid:#e6ebf0;
+  --accent:#1f6f8b; --query:#c98200; --reply:#2e8b57; --active:#d0473b; --supp:#7b52c7; --wan:#d9822b;
+  --node:#eef3f7; --node-stroke:#5b6876; --chip:#e9eef3;
+  --f-display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f151b; --panel:#161f27; --fg:#e4eaf0; --muted:#94a3b1; --line:#34424f; --grid:#1d2832;
+  --accent:#5fb3cf; --query:#f0b23c; --reply:#5cc98a; --active:#f07167; --supp:#a98bf0; --wan:#f0a35b;
+  --node:#1e2a34; --node-stroke:#94a3b1; --chip:#22303b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f151b; --panel:#161f27; --fg:#e4eaf0; --muted:#94a3b1; --line:#34424f; --grid:#1d2832;
+  --accent:#5fb3cf; --query:#f0b23c; --reply:#5cc98a; --active:#f07167; --supp:#a98bf0; --wan:#f0a35b;
+  --node:#1e2a34; --node-stroke:#94a3b1; --chip:#22303b; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.65}
+.wrap{max-width:980px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:40px;min-width:0}
+h1,h2{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:clamp(26px,4.4vw,38px)}
+h2{font-size:21px}
+p{margin:0;max-width:68ch}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+header{display:flex;flex-direction:column;gap:10px}
+.lede{color:var(--muted);font-size:16px}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.diagram{overflow-x:auto;min-width:0;max-width:100%}
+.diagram svg{display:block;width:100%;min-width:560px;height:auto}
+code,.mono{font-family:var(--f-mono);font-size:13px}
+code{background:var(--chip);padding:1px 6px;border-radius:4px}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:stretch}
+.fbox{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--node);font-size:14px;display:block;position:relative;min-width:0}
+.fbox b{display:block;margin-bottom:4px;font-family:var(--f-display);font-size:13px;letter-spacing:.02em}
+.fbox.ok{border-color:var(--reply)} .fbox.ok b{color:var(--reply)}
+.fbox.act{border-color:var(--active)} .fbox.act b{color:var(--active)}
+.fbox.q{border-color:var(--query)} .fbox.q b{color:var(--query)}
+.fork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:560px){.fork{grid-template-columns:minmax(0,1fr)}}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;max-width:100%}
+.seg button{border:0;background:transparent;color:var(--fg);padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--panel)}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.steps{display:flex;gap:6px;margin-left:auto}
+.steps i{width:22px;height:5px;border-radius:3px;background:var(--line);display:block}
+.steps i.on{background:var(--accent)}
+@media (max-width:480px){
+  .controls{gap:6px}
+  .seg button{padding:6px 8px;font-size:12.5px}
+  .btn{padding:6px 10px;font-size:13px}
+  .steps{margin-left:0}
+}
+.caption{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;background:var(--node);border-radius:8px;padding:12px 14px;min-height:76px}
+.caption .n{font-family:var(--f-display);font-weight:700;color:var(--accent);font-size:20px;line-height:1.2}
+.caption p{font-size:15px}
+.rt{font-family:var(--f-mono);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.rt .k{color:var(--muted)}
+.pill{padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid currentColor}
+
+/* svg */
+svg text{font-family:var(--f-body);fill:var(--fg)}
+.lnk{stroke:var(--line);stroke-width:3;fill:none;transition:stroke .3s}
+.lnk.down{stroke:var(--active);stroke-dasharray:7 6}
+.lnk.path{stroke:var(--reply);stroke-width:5}
+.nd rect{fill:var(--node);stroke:var(--node-stroke);stroke-width:1.5;transition:stroke .3s,fill .3s}
+.nd .ring{fill:none;stroke:var(--active);stroke-width:3;opacity:0;transition:opacity .3s}
+.nd.active .ring{opacity:1}
+.nd.active rect{stroke:var(--active)}
+.nd.faded{opacity:.45}
+.nd .nm{font-family:var(--f-display);font-weight:700;font-size:15px}
+.nd .sub{font-size:11px;fill:var(--muted)}
+.nd .st{font-family:var(--f-mono);font-size:11px;font-weight:600}
+.ifl{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.tag{font-size:12px;font-weight:600}
+.tag.supp{fill:var(--supp)} .tag.wan{fill:var(--wan)} .tag.act{fill:var(--active)} .tag.ok{fill:var(--reply)} .tag.mut{fill:var(--muted)}
+.xmark{stroke:var(--supp);stroke-width:4;stroke-linecap:round}
+.xbg{fill:var(--panel);stroke:var(--supp);stroke-width:2}
+.wanb{fill:var(--panel);stroke:var(--wan);stroke-width:1.5}
+.pkt circle{stroke:var(--panel);stroke-width:2}
+.pkt.q circle{fill:var(--query)} .pkt.r circle{fill:var(--reply)}
+.pkt text{fill:var(--panel);font-family:var(--f-mono);font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.hide{opacity:0;transition:opacity .3s} .show{opacity:1;transition:opacity .3s}
+.clock{font-family:var(--f-mono);font-size:13px;font-weight:600}
+.count{display:flex;flex-wrap:wrap;gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:120px;display:flex;flex-direction:column}
+.stat .v{font-family:var(--f-display);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12px;color:var(--muted)}
+.log{font-family:var(--f-mono);font-size:12.5px;background:var(--node);border-radius:8px;padding:10px 12px;min-height:96px;display:flex;flex-direction:column;gap:2px;overflow-x:auto;max-width:100%}
+.log .a{color:var(--active)} .log .q{color:var(--query)} .log .r{color:var(--reply)} .log .s{color:var(--supp)}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel);display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{margin:0;font-family:var(--f-display);font-size:16px}
+.card.me{border-color:var(--query);border-width:2px}
+.card svg{width:100%;height:auto;display:block}
+.card p{font-size:14px;color:var(--muted)}
+.bnd{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cli{font-family:var(--f-mono);font-size:13px;background:var(--node);border-radius:8px;padding:12px 14px;overflow-x:auto;white-space:pre;margin:0;max-width:100%}
+.cli .c{color:var(--muted)}
+footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+footer a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">EIGRP · DUAL · Lab topology HUB1 / HUB2 / SPOKE / SITE-R2</div>
+  <h1>EIGRP Query: when a route is lost, ask the neighbors first</h1>
+  <p class="lede">When OSPF loses a route, each router recomputes on its own. When EIGRP loses a route with no feasible successor, it <strong>queries every neighbor and waits for all of them to reply</strong> before committing to a new path. Below, a four-router lab walks through it step by step, then a larger multi-branch network illustrates why this can lead to Stuck-In-Active.</p>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--query)"></i>Query</span>
+    <span><i class="dot" style="background:var(--reply)"></i>Reply</span>
+    <span><i class="dot" style="background:var(--active)"></i>Active (computing)</span>
+    <span><i class="dot" style="background:var(--supp)"></i>Stub: no Query sent</span>
+    <span><i class="dot" style="background:var(--wan)"></i>Stub-site WAN interface</span>
+  </div>
+</header>
+
+<section>
+  <h2>When is a Query sent?</h2>
+  <div class="panel">
+    <div class="flow">
+      <div class="fbox"><b>① Successor lost</b>The best path fails (interface down, neighbor lost, route withdrawn).</div>
+      <div class="fbox"><b>② Is there an FS in the topology table?</b>FS = a neighbor whose reported distance (RD) &lt; my current feasible distance (FD); a guaranteed loop-free backup.</div>
+    </div>
+    <div class="fork">
+      <div class="fbox ok"><b>FS exists → local switchover</b>Installs the FS immediately, asks no one, <strong>sends no Query</strong>; millisecond convergence.</div>
+      <div class="fbox act"><b>No FS → route goes Active</b>Sends a Query to <strong>every neighbor</strong> and must <strong>receive a Reply from each one</strong> before returning to Passive and selecting a new path.</div>
+    </div>
+    <div class="flow">
+      <div class="fbox q"><b>Neighbor receives the Query</b>Still has a path → replies immediately with its metric.<br>Has no path either (the querying router is its successor) → it also goes Active and <strong>queries its own neighbors</strong>. This is the diffusing computation.</div>
+      <div class="fbox"><b>Diffusion stops at a boundary</b>A router that does not know the prefix, holds only a summary, or is a stub neighbor (never queried) replies "unreachable" immediately.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Lab topology: what happens when the HUB1–HUB2 link fails</h2>
+  <p>Same failure as in the lab: shut HUB1↔HUB2. HUB1 loses HUB2's 10.2.0.0/24 and has no FS. Switch the SPOKE configuration and step through how the Query propagates.</p>
+  <div class="panel">
+    <div class="controls">
+      <div class="seg" role="group" aria-label="SPOKE configuration">
+        <button id="sc-s0" data-s="s0" aria-pressed="true">S0 no stub</button>
+        <button id="sc-s1" data-s="s1" aria-pressed="false">S1 eigrp stub</button>
+        <button id="sc-s6" data-s="s6" aria-pressed="false">S6 stub-site</button>
+      </div>
+      <button class="btn" id="prev">Previous</button>
+      <button class="btn primary" id="next">Next</button>
+      <button class="btn" id="auto">Autoplay</button>
+      <div class="steps" id="dots" aria-hidden="true"></div>
+    </div>
+    <div class="diagram">
+      <svg id="lab" viewBox="0 0 760 470" role="img" aria-label="HUB1, HUB2, SPOKE and SITE-R2 topology with Query flow">
+        <line id="l12" class="lnk" x1="150" y1="90" x2="610" y2="90"/>
+        <line id="l13" class="lnk" x1="150" y1="90" x2="380" y2="270"/>
+        <line id="l23" class="lnk" x1="610" y1="90" x2="380" y2="270"/>
+        <line id="l34" class="lnk" x1="380" y1="270" x2="380" y2="410"/>
+        <text class="ifl" x="380" y="78" text-anchor="middle">192.168.12.0/30</text>
+        <text class="ifl" x="232" y="196" text-anchor="end">192.168.13.0/30</text>
+        <text class="ifl" x="528" y="196">192.168.23.0/30</text>
+        <text class="ifl" x="392" y="344">192.168.34.0/30</text>
+        <!-- link down tag -->
+        <g id="cut" class="hide"><text class="tag act" x="380" y="112" text-anchor="middle">✕ Direct link shut</text></g>
+        <!-- suppressed marker on l13 -->
+        <g id="supp" class="hide">
+          <circle class="xbg" cx="265" cy="180" r="15"/>
+          <line class="xmark" x1="257" y1="172" x2="273" y2="188"/><line class="xmark" x1="273" y1="172" x2="257" y2="188"/>
+          <text class="tag supp" x="248" y="214" text-anchor="end">No Query sent</text>
+          <text class="tag supp" x="248" y="230" text-anchor="end">(Suppressing queries)</text>
+        </g>
+        <!-- WAN badges -->
+        <g id="wan" class="hide">
+          <rect class="wanb" x="300" y="226" width="58" height="20" rx="4"/><text class="tag wan" x="329" y="240" text-anchor="middle">e0/1 WAN</text>
+          <rect class="wanb" x="402" y="226" width="58" height="20" rx="4"/><text class="tag wan" x="431" y="240" text-anchor="middle">e0/2 WAN</text>
+          <text class="tag mut" x="392" y="372">e0/3 LAN: regular EIGRP</text>
+        </g>
+        <g class="nd" id="n1" transform="translate(150,90)">
+          <circle class="ring" r="50"/>
+          <rect x="-58" y="-30" width="116" height="60" rx="8"/>
+          <text class="nm" y="-6" text-anchor="middle">HUB1</text>
+          <text class="st" id="st1" y="14" text-anchor="middle">PASSIVE</text>
+        </g>
+        <g class="nd" id="n2" transform="translate(610,90)">
+          <rect x="-58" y="-30" width="116" height="60" rx="8"/>
+          <text class="nm" y="-6" text-anchor="middle">HUB2</text>
+          <text class="sub" y="14" text-anchor="middle">10.2.0.0/24</text>
+        </g>
+        <g class="nd" id="n3" transform="translate(380,270)">
+          <circle class="ring" r="50"/>
+          <rect x="-62" y="-30" width="124" height="60" rx="8"/>
+          <text class="nm" y="-6" text-anchor="middle">SPOKE</text>
+          <text class="sub" id="st3" y="14" text-anchor="middle">Branch edge</text>
+        </g>
+        <g class="nd" id="n4" transform="translate(380,410)">
+          <rect x="-62" y="-26" width="124" height="52" rx="8"/>
+          <text class="nm" y="-4" text-anchor="middle">SITE-R2</text>
+          <text class="sub" y="14" text-anchor="middle">10.4.0.0/24</text>
+        </g>
+        <g id="s2tag" class="hide"><text class="tag ok" x="452" y="404">Not involved: SPOKE replies itself</text></g>
+        <g id="pk"></g>
+      </svg>
+    </div>
+    <div class="caption" aria-live="polite"><span class="n" id="cn">0</span><p id="ct"></p></div>
+    <div class="rt"><span class="k">HUB1 routing table · 10.2.0.0/24</span><span id="rtv"></span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Scaling up to a multi-branch network: Query diffusion and SIA</h2>
+  <p>One hub with six branches. Two branches have internal routers behind them, and the router behind B5 has a heavily loaded CPU. The hub loses a prefix with no FS; compare branches with and without stub. Timeline is compressed to scale (an illustration of the SIA hypothesis, not a capture).</p>
+  <div class="panel">
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Branch configuration">
+        <button id="bm-ns" data-m="ns" aria-pressed="true">No branches stub</button>
+        <button id="bm-st" data-m="st" aria-pressed="false">All branches stub</button>
+      </div>
+      <button class="btn primary" id="play">Play</button>
+    </div>
+    <div class="diagram">
+      <svg id="big" viewBox="0 0 760 390" role="img" aria-label="Query diffusion across one hub and six branches">
+        <g id="blinks"></g>
+        <g id="bnodes"></g>
+        <text class="clock" id="clk" x="20" y="30">Active timer: 0 s</text>
+        <text class="tag act hide" id="siaq" x="20" y="52">90 s: SIA-Query checks the neighbor is alive</text>
+        <text class="tag act hide" id="siar" x="20" y="72">180 s: no Reply → neighbor reset (SIA)</text>
+        <g id="bpk"></g>
+      </svg>
+    </div>
+    <div class="count">
+      <div class="stat"><span class="v" id="cq">0</span><span class="l">Queries sent</span></div>
+      <div class="stat"><span class="v" id="cr">0</span><span class="l">Replies received</span></div>
+      <div class="stat"><span class="v" id="ca">0</span><span class="l">Routers pulled into Active</span></div>
+      <div class="stat"><span class="v" id="ct2">—</span><span class="l">Hub convergence time</span></div>
+    </div>
+    <div class="log" id="log" aria-live="polite"><span class="mut">Click "Play".</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Comparison with other protocols</h2>
+  <div class="cmp">
+    <div class="card">
+      <h3>OSPF / IS-IS</h3>
+      <svg viewBox="0 0 200 110" aria-hidden="true">
+        <line class="lnk" x1="40" y1="30" x2="160" y2="30"/><line class="lnk" x1="40" y1="30" x2="100" y2="90"/><line class="lnk" x1="160" y1="30" x2="100" y2="90"/>
+        <g class="nd"><rect x="22" y="18" width="36" height="24" rx="5"/></g><g class="nd"><rect x="142" y="18" width="36" height="24" rx="5"/></g><g class="nd"><rect x="82" y="78" width="36" height="24" rx="5"/></g>
+        <text class="tag mut" x="40" y="34" text-anchor="middle">SPF</text><text class="tag mut" x="160" y="34" text-anchor="middle">SPF</text><text class="tag mut" x="100" y="94" text-anchor="middle">SPF</text>
+        <text class="tag" x="100" y="14" text-anchor="middle" style="fill:var(--accent)">LSA flooding →</text>
+      </svg>
+      <p>Changes are flooded and <strong>every router runs SPF independently</strong>. No router queries another; no waiting.</p>
+    </div>
+    <div class="card">
+      <h3>RIP</h3>
+      <svg viewBox="0 0 200 110" aria-hidden="true">
+        <line class="lnk" x1="30" y1="55" x2="170" y2="55"/>
+        <g class="nd"><rect x="12" y="43" width="36" height="24" rx="5"/></g><g class="nd"><rect x="152" y="43" width="36" height="24" rx="5"/></g>
+        <text class="tag mut" x="100" y="40" text-anchor="middle">Holddown 180 s…</text>
+        <text class="tag mut" x="100" y="84" text-anchor="middle">Waits for next update</text>
+      </svg>
+      <p>Passively waits for updates plus holddown: slow, with possible transient loops.</p>
+    </div>
+    <div class="card me">
+      <h3>EIGRP (DUAL)</h3>
+      <svg viewBox="0 0 200 110" aria-hidden="true">
+        <line class="lnk" x1="40" y1="55" x2="160" y2="25"/><line class="lnk" x1="40" y1="55" x2="160" y2="85"/>
+        <g class="nd active"><rect x="20" y="43" width="40" height="24" rx="5" style="stroke:var(--active)"/></g><g class="nd"><rect x="142" y="13" width="36" height="24" rx="5"/></g><g class="nd"><rect x="142" y="73" width="36" height="24" rx="5"/></g>
+        <text class="tag" x="96" y="32" text-anchor="middle" style="fill:var(--query)">Query?</text>
+        <text class="tag" x="104" y="96" text-anchor="middle" style="fill:var(--reply)">Reply</text>
+      </svg>
+      <p><strong>Actively queries and commits only after all replies</strong>. The result is loop freedom at every instant; the cost is that queries can travel too far, and a missing reply leads to SIA.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Three ways to bound the Query domain</h2>
+  <div class="bnd">
+    <div class="card"><h3>Summarization (summary-address)</h3><p>The neighbor knows only the summary; when queried for a more-specific prefix it replies "unreachable" immediately and does not propagate the Query.</p></div>
+    <div class="card"><h3>stub / stub-site</h3><p>The hub <strong>never sends Queries</strong> to stub neighbors. In every stub scenario in the lab, neighbor detail showed <code>Suppressing queries</code>.</p></div>
+    <div class="card"><h3>Filtering (distribute-list)</h3><p>A neighbor that never learned the prefix also replies "unreachable" when queried; a partially similar effect.</p></div>
+  </div>
+  <pre class="cli"><span class="c">! Show routes currently Active and which neighbors have not replied (r = reply outstanding)</span>
+show ip eigrp topology active
+<span class="c">! Show Query / Reply packets</span>
+debug eigrp packets query reply
+<span class="c">! Check whether the neighbor is a stub and whether queries are suppressed</span>
+show ip eigrp neighbors detail</pre>
+</section>
+
+<footer>
+  <span>Lab platform: Cisco IOL IOS XE 26.02.1 on Containerlab 0.83. In the four-router lab (HUB1–HUB2 link down), S0 sent 2 Queries to SPOKE (and transited via SPOKE), while S1 and S6 sent 0 Queries with no transit. The 6-branch diagram illustrates DUAL and SIA rules rather than a live capture.</span>
+  <span>Lab and raw data: https://github.com/yangwang-ccie/eigrp-stub-lab · Yang Wang, CCIE</span>
+</footer>
+</div>
+
+<script>
+(function(){
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e;}
+function send(layer,a,b,kind,dur){
+  dur = RM?0:(dur||900);
+  return new Promise(res=>{
+    const g=el('g',{class:'pkt '+kind},layer);
+    el('circle',{r:10},g); const t=el('text',{},g); t.textContent=kind==='q'?'Q':'R';
+    if(!dur){g.remove();return res();}
+    const t0=performance.now();
+    (function f(now){const p=Math.min(1,(now-t0)/dur);const x=a[0]+(b[0]-a[0])*p,y=a[1]+(b[1]-a[1])*p;g.setAttribute('transform',`translate(${x},${y})`);if(p<1)requestAnimationFrame(f);else{g.remove();res();}})(t0);
+  });
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+function vis(id,on){const e=$(id);e.classList.toggle('show',on);e.classList.toggle('hide',!on);}
+
+/* ---------- Lab stepper ---------- */
+const P={h1:[150,90],h2:[610,90],sp:[380,270],r2:[380,410]};
+const S={
+  s0:[
+    {t:'Steady state: HUB1 learns 10.2.0.0/24 from HUB2 over the direct link; this is its successor.',rt:['via HUB2 (direct)','reply']},
+    {t:'The HUB1↔HUB2 link is shut and the successor is lost. Topology table check: the reported distance via SPOKE is not lower than the original FD, so the feasibility condition fails and <strong>there is no FS</strong>.',rt:['Successor lost','active'],cut:1,act:1},
+    {t:'HUB1 puts 10.2.0.0/24 into <strong>Active</strong> and sends a Query to every remaining neighbor. Here that is only SPOKE.',rt:['Active, awaiting Reply','active'],cut:1,act:1,q:1},
+    {t:'SPOKE still has its own path via HUB2, and the Query did not come from its successor, so it <strong>does not need to query SITE-R2</strong>. It replies immediately with its own metric (within 13 ms in the lab).',rt:['Active, Reply received','active'],cut:1,act:1,r:1,s2:1},
+    {t:'All Replies received; HUB1 returns to Passive with the new path HUB1 → SPOKE → HUB2. <strong>The branch has become a transit path</strong>, matching the lab S0 result.',rt:['via SPOKE (transit)','query'],cut:1,path:1}
+  ],
+  s1:[
+    {t:'Steady state: HUB1 learns 10.2.0.0/24 from HUB2 over the direct link. SPOKE is configured with <code>eigrp stub</code>.',rt:['via HUB2 (direct)','reply']},
+    {t:'The direct link is shut; the successor is lost and there is no FS.',rt:['Successor lost','active'],cut:1,act:1},
+    {t:'HUB1 goes Active, but SPOKE is a stub neighbor (Suppressing queries), so <strong>no Query is sent to it</strong>.',rt:['Active','active'],cut:1,act:1,supp:1},
+    {t:'With no neighbor to query, DUAL concludes immediately that the route is unreachable. No waiting on any neighbor.',rt:['Unreachable','active'],cut:1,supp:1},
+    {t:'10.2.0.0/24 is removed from the HUB1 routing table and the branch does not provide transit, matching the lab S1 result. The benefit: the branch is never pulled into hub convergence.',rt:['— no route','muted'],cut:1,supp:1}
+  ],
+  s6:[
+    {t:'SPOKE is configured with <code>eigrp stub-site 100:1</code>; uplinks e0/1 and e0/2 are marked <code>stub-site wan-interface</code>; downlink e0/3 to SITE-R2 runs regular EIGRP.',rt:['via HUB2 (direct)','reply'],wan:1},
+    {t:'The direct link is shut; the successor is lost and there is no FS.',rt:['Successor lost','active'],cut:1,act:1,wan:1},
+    {t:'From the hub side, the SPOKE WAN interfaces appear as stub: <strong>no Query is sent</strong>.',rt:['Active','active'],cut:1,act:1,supp:1,wan:1},
+    {t:'No neighbor to query; the route is declared unreachable immediately.',rt:['Unreachable','active'],cut:1,supp:1,wan:1},
+    {t:'As with S1: no transit and no queries. The difference is that SITE-R2 10.4.0.0/24 is still advertised to the hub, which classic stub cannot do. That is the purpose of stub-site.',rt:['— no route','muted'],cut:1,supp:1,wan:1}
+  ]
+};
+let scen='s0',step=0,busy=false,autoT=null;
+const dots=$('dots');for(let i=0;i<5;i++)el2('i',dots);
+function el2(t,p){const e=document.createElement(t);p.appendChild(e);return e;}
+function render(){
+  const s=S[scen][step];
+  $('l12').classList.toggle('down',!!s.cut);
+  $('l13').classList.toggle('path',!!s.path);$('l23').classList.toggle('path',!!s.path);
+  $('n1').classList.toggle('active',!!s.act);
+  $('st1').textContent=s.act?'ACTIVE':'PASSIVE';
+  $('st1').style.fill=s.act?'var(--active)':'var(--reply)';
+  $('n3').classList.toggle('active',false);
+  vis('cut',!!s.cut);vis('supp',!!s.supp);vis('wan',!!s.wan);vis('s2tag',!!s.s2);
+  $('cn').textContent=step;$('ct').innerHTML=s.t;
+  const c={reply:'var(--reply)',active:'var(--active)',query:'var(--query)',muted:'var(--muted)'}[s.rt[1]];
+  $('rtv').innerHTML=`<span class="pill" style="color:${c}">${s.rt[0]}</span>`;
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i<=step));
+  $('prev').disabled=step===0;$('next').disabled=step===4;
+}
+async function go(n){
+  if(busy||n<0||n>4)return; step=n; render();
+  const s=S[scen][step]; const pk=$('pk');
+  if(s.q){busy=true;await send(pk,P.h1,P.sp,'q',1000);busy=false;}
+  if(s.r){busy=true;await send(pk,P.sp,P.h1,'r',1000);busy=false;}
+}
+$('prev').onclick=()=>{stopAuto();go(step-1);};
+$('next').onclick=()=>{stopAuto();go(step+1);};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{
+  if(busy)return;stopAuto();scen=b.dataset.s;
+  document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  step=0;render();
+});
+function stopAuto(){if(autoT){clearTimeout(autoT);autoT=null;$('auto').textContent='Autoplay';}}
+$('auto').onclick=()=>{
+  if(autoT){stopAuto();return;}
+  $('auto').textContent='Stop';
+  if(step===4){step=0;render();}
+  const tick=async()=>{if(step>=4){stopAuto();return;}await go(step+1);autoT=setTimeout(tick,1900);};
+  autoT=setTimeout(tick,600);
+};
+render();
+
+/* ---------- Big network ---------- */
+const H=[380,110];
+const B=[80,200,320,440,560,680].map((x,i)=>({id:'B'+(i+1),p:[x,230]}));
+const C={1:{id:'B2-R',p:[200,345]},4:{id:'B5-R',p:[560,345],slow:true}};
+const bl=$('blinks'),bn=$('bnodes'),bpk=$('bpk');
+const L={};
+B.forEach((b,i)=>{L[b.id]=el('line',{class:'lnk',x1:H[0],y1:H[1],x2:b.p[0],y2:b.p[1]},bl);
+  if(C[i])L[C[i].id]=el('line',{class:'lnk',x1:b.p[0],y1:b.p[1],x2:C[i].p[0],y2:C[i].p[1]},bl);});
+const N={};
+function node(id,p,w,label,sub){const g=el('g',{class:'nd',transform:`translate(${p[0]},${p[1]})`},bn);
+  el('circle',{class:'ring',r:w/2+10},g);el('rect',{x:-w/2,y:-20,width:w,height:40,rx:7},g);
+  const t=el('text',{class:'nm',y:sub?-2:5,'text-anchor':'middle'},g);t.textContent=label;t.style.fontSize='13px';
+  if(sub){const s=el('text',{class:'sub',y:13,'text-anchor':'middle'},g);s.textContent=sub;}
+  N[id]=g;return g;}
+node('HUB',H,96,'HUB','Lost 10.9.0.0/16');
+B.forEach(b=>node(b.id,b.p,70,b.id,''));
+Object.values(C).forEach(c=>node(c.id,c.p,78,c.id,c.slow?'CPU busy':''));
+const supMarks=el('g',{class:'hide'},bl);
+B.forEach(b=>{const mx=(H[0]+b.p[0])/2,my=(H[1]+b.p[1])/2;el('circle',{class:'xbg',cx:mx,cy:my,r:10},supMarks);
+  el('line',{class:'xmark',x1:mx-5,y1:my-5,x2:mx+5,y2:my+5,'stroke-width':3},supMarks);el('line',{class:'xmark',x1:mx+5,y1:my-5,x2:mx-5,y2:my+5,'stroke-width':3},supMarks);});
+let mode='ns',playing=false;
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(playing)return;mode=b.dataset.m;
+  document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));resetBig();});
+let q=0,r=0,a=0;
+function cnt(){$('cq').textContent=q;$('cr').textContent=r;$('ca').textContent=a;}
+function log(cls,txt){const l=$('log');if(l.dataset.fresh!=='1'){l.innerHTML='';l.dataset.fresh='1';}const s=document.createElement('span');s.className=cls;s.textContent=txt;l.appendChild(s);}
+function setAct(id,on){N[id].classList.toggle('active',on);}
+function resetBig(){q=r=a=0;cnt();$('ct2').textContent='—';$('clk').textContent='Active timer: 0 s';
+  Object.keys(N).forEach(k=>{setAct(k,false);N[k].classList.remove('faded');});Object.values(L).forEach(l=>l.classList.remove('down'));
+  supMarks.classList.add('hide');supMarks.classList.remove('show');
+  ['siaq','siar'].forEach(i=>vis(i,false));
+  Object.values(C).forEach(c=>N[c.id].classList.toggle('faded',mode==='st'));
+  if(mode==='st')supMarks.classList.replace('hide','show');
+  const lg=$('log');lg.dataset.fresh='';lg.innerHTML='<span>Click "Play".</span>';}
+let clockRun=null;
+function runClock(to,ms){return new Promise(res=>{const from=parseInt($('clk').dataset.v||'0');const t0=performance.now();
+  (function f(n){const p=RM?1:Math.min(1,(n-t0)/ms);const v=Math.round(from+(to-from)*p);$('clk').dataset.v=v;$('clk').textContent='Active timer: '+v+' s';
+   if(v>=90)vis('siaq',true);if(v>=180)vis('siar',true);if(p<1)requestAnimationFrame(f);else res();})(t0);});}
+$('play').onclick=async()=>{
+  if(playing)return;playing=true;$('play').disabled=true;resetBig();$('clk').dataset.v=0;
+  document.querySelectorAll('[data-m]').forEach(x=>x.disabled=true);
+  setAct('HUB',true);a=1;cnt();log('a','HUB: 10.9.0.0/16 has no FS → Active');
+  if(mode==='st'){
+    await sleep(700);log('s','All 6 neighbors are stub → no Queries sent');
+    await sleep(700);setAct('HUB',false);log('r','No neighbor to query → declared unreachable immediately, back to Passive');$('ct2').textContent='≈ 0 s';
+  }else{
+    log('q','HUB → one Query each to B1…B6');q+=6;cnt();
+    await Promise.all(B.map(b=>send(bpk,H,b.p,'q',900)));
+    B.forEach(b=>setAct(b.id,true));a+=6;cnt();
+    log('a','The successor of B1…B6 is HUB (the querying router) and they have no FS → all go Active');
+    await sleep(400);
+    log('q','B2 and B5 have downstream routers → they query further');q+=2;cnt();
+    const plain=B.filter((b,i)=>!C[i]);
+    await Promise.all([
+      ...[1,4].map(i=>send(bpk,B[i].p,C[i].p,'q',800)),
+      ...plain.map(b=>send(bpk,b.p,H,'r',1000).then(()=>{setAct(b.id,false);r++;cnt();}))
+    ]);
+    log('r','B1, B3, B4, B6 have no downstream neighbors → Reply (unreachable)');
+    setAct('B2-R',true);setAct('B5-R',true);a+=2;cnt();
+    await sleep(300);
+    await send(bpk,C[1].p,B[1].p,'r',700);setAct('B2-R',false);r++;cnt();
+    log('r','B2-R replies → B2 has all Replies and replies to HUB');
+    await send(bpk,B[1].p,H,'r',800);setAct('B2',false);r++;cnt();
+    log('a','HUB is still waiting on B5; B5 is still waiting on B5-R...');
+    await runClock(90,1600);log('a','90 s: HUB sends SIA-Query to B5; B5 replies "still computing"');
+    await runClock(180,1600);
+    L['B5-R'].classList.add('down');setAct('B5-R',false);log('a','B5 times out waiting on B5-R → resets the B5↔B5-R adjacency (SIA)');
+    await sleep(400);
+    await send(bpk,B[4].p,H,'r',800);setAct('B5',false);r++;cnt();
+    setAct('HUB',false);log('r','HUB finally has all 6 Replies → Passive');
+    $('ct2').textContent='≈ 180 s';
+  }
+  playing=false;$('play').disabled=false;document.querySelectorAll('[data-m]').forEach(x=>x.disabled=false);
+};
+resetBig();
+})();
+</script>
+</body>
+</html>

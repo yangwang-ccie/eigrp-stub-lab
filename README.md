@@ -24,6 +24,8 @@ Measured when shutting the HUB1–HUB2 link (`Ethernet0/2`):
 | S1 `eigrp stub` | 0 | no | no |
 | S6 `eigrp stub-site 100:1` | 0 | yes | yes |
 
+Interactive explainers (no install needed): [EIGRP Query step by step](https://yangwang-ccie.github.io/eigrp-stub-lab/query.html) · [stub vs stub-site scenarios](https://yangwang-ccie.github.io/eigrp-stub-lab/stub-site.html)
+
 Full 7-scenario results, `SITE-R2` view, Trigger B (branch-side failure), and verbatim debug outputs are in [results/README.md](results/README.md).
 
 ## Topology
