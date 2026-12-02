@@ -1,0 +1,32 @@
+Syslog logging: enabled (0 messages dropped, 2 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+
+No Active Message Discriminator.
+
+
+
+No Inactive Message Discriminator.
+
+
+    Console logging: disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 61 messages logged, xml disabled,
+                    filtering disabled
+    Exception Logging: size (4096 bytes)
+    Count and timestamp logging messages: disabled
+    Persistent logging: disabled
+    Trap logging: level informational, 107 message lines logged
+        Logging Source-Interface:       VRF Name:
+
+Log Buffer (400000 bytes):
+
+*Dec  1 2026 01:49:05.761: %SYS-4-LOG_CLEARED: Logging buffer was cleared by user admin
+*Dec  1 2026 01:49:08.225: %DUAL-5-NBRCHANGE: EIGRP-IPv4 100: Neighbor 192.168.12.2 (Ethernet0/2) is down: interface down
+*Dec  1 01:49:08.235: EIGRP: Enqueueing QUERY on Et0/1 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 162-164
+*Dec  1 01:49:08.236: EIGRP: Sending QUERY on Et0/1 - paklen 134 tid 0
+*Dec  1 01:49:08.236:   AS 100, Flags 0x0:(NULL), Seq 52/0 interfaceQ 0/0 iidbQ un/rely 0/0 serno 162-164
+*Dec  1 2026 01:49:08.242: %SYS-5-CONFIG_I: Configured from console by admin on vty3 (172.20.20.1)
+*Dec  1 01:49:08.249: EIGRP: Received REPLY on Et0/1 - paklen 134 nbr 192.168.13.2
+*Dec  1 01:49:08.249:   AS 100, Flags 0x0:(NULL), Seq 84/53 interfaceQ 0/0 iidbQ un/rely 0/0 peerQ un/rely 0/0
+*Dec  1 2026 01:49:10.220: %LINK-5-CHANGED: Interface Ethernet0/2, changed state to administratively down
+*Dec  1 2026 01:49:11.221: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/2, changed state to down

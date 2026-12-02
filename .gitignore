@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.bin
+*.iol
+*.qcow2
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.iso
+*.ova
+*.image
+reports/
+clab-*/
+*.bak

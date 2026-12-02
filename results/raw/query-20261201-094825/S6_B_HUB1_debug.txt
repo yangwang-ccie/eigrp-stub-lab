@@ -1,0 +1,39 @@
+Syslog logging: enabled (0 messages dropped, 2 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+
+No Active Message Discriminator.
+
+
+
+No Inactive Message Discriminator.
+
+
+    Console logging: disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 311 messages logged, xml disabled,
+                    filtering disabled
+    Exception Logging: size (4096 bytes)
+    Count and timestamp logging messages: disabled
+    Persistent logging: disabled
+    Trap logging: level informational, 139 message lines logged
+        Logging Source-Interface:       VRF Name:
+
+Log Buffer (400000 bytes):
+
+*Dec  1 2026 01:54:26.086: %SYS-4-LOG_CLEARED: Logging buffer was cleared by user admin
+*Dec  1 01:54:28.701: EIGRP: Received QUERY on Et0/1 - paklen 44 nbr 192.168.13.2
+*Dec  1 01:54:28.701:   AS 100, Flags 0x0:(NULL), Seq 144/0 interfaceQ 0/0 iidbQ un/rely 0/0 peerQ un/rely 0/0
+*Dec  1 01:54:28.711: EIGRP: Enqueueing QUERY on Et0/1 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 238-238
+*Dec  1 01:54:28.711: EIGRP: Enqueueing QUERY on Et0/2 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 238-238
+*Dec  1 01:54:28.713: EIGRP: Sending QUERY on Et0/2 - paklen 44 tid 0
+*Dec  1 01:54:28.713:   AS 100, Flags 0x0:(NULL), Seq 98/0 interfaceQ 0/0 iidbQ un/rely 0/0 serno 238-238
+*Dec  1 01:54:28.713: EIGRP: Received QUERY on Et0/2 - paklen 44 nbr 192.168.12.2
+*Dec  1 01:54:28.713:   AS 100, Flags 0x0:(NULL), Seq 96/0 interfaceQ 0/0 iidbQ un/rely 0/0 peerQ un/rely 0/1
+*Dec  1 01:54:28.717: EIGRP: Received REPLY on Et0/2 - paklen 44 nbr 192.168.12.2
+*Dec  1 01:54:28.717:   AS 100, Flags 0x0:(NULL), Seq 98/98 interfaceQ 0/0 iidbQ un/rely 0/0 peerQ un/rely 0/1
+*Dec  1 01:54:28.717: EIGRP: Enqueueing REPLY on Et0/2 - paklen 0 nbr 192.168.12.2 tid 0 iidbQ un/rely 0/1 peerQ un/rely 0/0 serno 239-239
+*Dec  1 01:54:28.720: EIGRP: Sending REPLY on Et0/2 - paklen 44 nbr 192.168.12.2 tid 0
+*Dec  1 01:54:28.720:   AS 100, Flags 0x0:(NULL), Seq 99/98 interfaceQ 0/0 iidbQ un/rely 0/0 peerQ un/rely 0/1 serno 239-239
+*Dec  1 01:54:28.727: EIGRP: Enqueueing REPLY on Et0/1 - paklen 0 nbr 192.168.13.2 tid 0 iidbQ un/rely 0/1 peerQ un/rely 0/0 serno 240-240
+*Dec  1 01:54:28.730: EIGRP: Sending REPLY on Et0/1 - paklen 44 nbr 192.168.13.2 tid 0
+*Dec  1 01:54:28.730:   AS 100, Flags 0x0:(NULL), Seq 100/144 interfaceQ 0/0 iidbQ un/rely 0/0 peerQ un/rely 0/1 serno 240-240

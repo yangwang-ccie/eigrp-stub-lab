@@ -1,0 +1,27 @@
+Syslog logging: enabled (0 messages dropped, 2 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+
+No Active Message Discriminator.
+
+
+
+No Inactive Message Discriminator.
+
+
+    Console logging: disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 180 messages logged, xml disabled,
+                    filtering disabled
+    Exception Logging: size (4096 bytes)
+    Count and timestamp logging messages: disabled
+    Persistent logging: disabled
+    Trap logging: level informational, 120 message lines logged
+        Logging Source-Interface:       VRF Name:
+
+Log Buffer (400000 bytes):
+
+*Dec  1 2026 01:51:20.465: %SYS-4-LOG_CLEARED: Logging buffer was cleared by user admin
+*Dec  1 2026 01:51:22.893: %DUAL-5-NBRCHANGE: EIGRP-IPv4 100: Neighbor 192.168.12.2 (Ethernet0/2) is down: interface down
+*Dec  1 2026 01:51:22.905: %SYS-5-CONFIG_I: Configured from console by admin on vty3 (172.20.20.1)
+*Dec  1 2026 01:51:24.891: %LINK-5-CHANGED: Interface Ethernet0/2, changed state to administratively down
+*Dec  1 2026 01:51:25.892: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/2, changed state to down

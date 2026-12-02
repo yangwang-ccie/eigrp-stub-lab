@@ -1,0 +1,24 @@
+Syslog logging: enabled (0 messages dropped, 2 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+
+No Active Message Discriminator.
+
+
+
+No Inactive Message Discriminator.
+
+
+    Console logging: disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 158 messages logged, xml disabled,
+                    filtering disabled
+    Exception Logging: size (4096 bytes)
+    Count and timestamp logging messages: disabled
+    Persistent logging: disabled
+    Trap logging: level informational, 84 message lines logged
+        Logging Source-Interface:       VRF Name:
+
+Log Buffer (400000 bytes):
+
+*Dec  1 2026 01:51:20.775: %SYS-4-LOG_CLEARED: Logging buffer was cleared by user admin
+*Dec  1 2026 01:51:33.711: %DUAL-5-NBRCHANGE: EIGRP-IPv4 100: Neighbor 192.168.12.1 (Ethernet0/2) is down: holding time expired

@@ -1,0 +1,31 @@
+name: eigrp-stub
+mgmt:
+  network: clab
+  ipv4-subnet: 172.20.20.0/24
+topology:
+  nodes:
+    HUB1:
+      kind: cisco_iol
+      image: vrnetlab/cisco_iol:latest
+      mgmt-ipv4: 172.20.20.11
+      startup-config: ../configs/HUB1.cfg
+    HUB2:
+      kind: cisco_iol
+      image: vrnetlab/cisco_iol:latest
+      mgmt-ipv4: 172.20.20.12
+      startup-config: ../configs/HUB2.cfg
+    SPOKE:
+      kind: cisco_iol
+      image: vrnetlab/cisco_iol:latest
+      mgmt-ipv4: 172.20.20.13
+      startup-config: ../configs/SPOKE.cfg
+    SITE-R2:
+      kind: cisco_iol
+      image: vrnetlab/cisco_iol:latest
+      mgmt-ipv4: 172.20.20.14
+      startup-config: ../configs/SITE-R2.cfg
+  links:
+    - endpoints: ["HUB1:Ethernet0/1", "SPOKE:Ethernet0/1"]
+    - endpoints: ["HUB2:Ethernet0/1", "SPOKE:Ethernet0/2"]
+    - endpoints: ["HUB1:Ethernet0/2", "HUB2:Ethernet0/2"]
+    - endpoints: ["SPOKE:Ethernet0/3", "SITE-R2:Ethernet0/1"]

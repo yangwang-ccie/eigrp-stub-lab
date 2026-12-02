@@ -1,0 +1,501 @@
+Event information for AS 100:
+1    01:52:14.773 NDB delete: 10.4.0.0/24 1 
+2    01:52:14.773 Poison squashed: 10.4.0.0/24 rt net gone 
+3    01:52:14.773 RDB delete: 10.4.0.0/24 192.168.23.1 
+4    01:52:14.773 RDB delete: 10.4.0.0/24 192.168.34.2 
+5    01:52:14.773 Find FS: 10.4.0.0/24 metric(Infinity) 
+6    01:52:14.773 Free reply status: 10.4.0.0/24 
+7    01:52:14.773 Clr handle num/bits: 1 0x0 
+8    01:52:14.773 Clr handle dest/cnt: 10.4.0.0/24 0 
+9    01:52:14.773 Rcv reply met/succ met: metric(Infinity) metric(Infinity) 
+10   01:52:14.773 Rcv reply dest/nh: 10.4.0.0/24 192.168.23.1 
+11   01:52:14.771 RDB delete: 10.4.0.0/24 192.168.13.1 
+12   01:52:14.771 Clr handle num/bits: 2 0x2 
+13   01:52:14.771 Clr handle dest/cnt: 10.4.0.0/24 1 
+14   01:52:14.771 Rcv reply met/succ met: metric(Infinity) metric(Infinity) 
+15   01:52:14.771 Rcv reply dest/nh: 10.4.0.0/24 192.168.13.1 
+16   01:52:14.746 Metric set: 10.4.0.0/24 metric(Infinity) 
+17   01:52:14.746 Active net/peers: 10.4.0.0/24 2 
+18   01:52:14.746 FC not sat Dmin/met: metric(Infinity) metric(131153920) 
+19   01:52:14.746 Find FS: 10.4.0.0/24 metric(131153920) 
+20   01:52:14.746 Rcv update met/succmet: metric(Infinity) metric(Infinity) 
+21   01:52:14.746 Rcv update dest/nh: 10.4.0.0/24 192.168.34.2 
+22   01:51:51.079 Poison squashed: 192.168.23.0/30 reverse 
+23   01:51:51.079 Metric set: 10.2.0.0/24 metric(131153920) 
+24   01:51:51.079 Route installing: 10.2.0.0/24 192.168.13.1 
+25   01:51:51.079 Route installed: 10.2.0.0/24 192.168.23.1 
+26   01:51:51.079 Route installing: 10.2.0.0/24 192.168.23.1 
+27   01:51:51.079 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+28   01:51:51.079 FC sat nh/ndbmet: 192.168.23.1 metric(131153920) 
+29   01:51:51.079 Find FS: 10.2.0.0/24 metric(131153920) 
+30   01:51:51.079 Rcv update met/succmet: metric(196689920) metric(131153920) 
+31   01:51:51.079 Rcv update dest/nh: 10.2.0.0/24 192.168.13.1 
+32   01:51:51.079 Metric set: 2.2.2.2/32 metric(131153920) 
+33   01:51:51.079 Route installing: 2.2.2.2/32 192.168.13.1 
+34   01:51:51.079 Route installed: 2.2.2.2/32 192.168.23.1 
+35   01:51:51.079 Route installing: 2.2.2.2/32 192.168.23.1 
+36   01:51:51.079 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+37   01:51:51.079 FC sat nh/ndbmet: 192.168.23.1 metric(131153920) 
+38   01:51:51.079 Find FS: 2.2.2.2/32 metric(131153920) 
+39   01:51:51.079 Rcv update met/succmet: metric(196689920) metric(131153920) 
+40   01:51:51.079 Rcv update dest/nh: 2.2.2.2/32 192.168.13.1 
+41   01:51:48.079 Poison squashed: 192.168.13.0/30 reverse 
+42   01:51:48.079 Metric set: 10.1.0.0/24 metric(131153920) 
+43   01:51:48.079 Route installing: 10.1.0.0/24 192.168.23.1 
+44   01:51:48.079 Route installed: 10.1.0.0/24 192.168.13.1 
+45   01:51:48.079 Route installing: 10.1.0.0/24 192.168.13.1 
+46   01:51:48.079 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+47   01:51:48.079 FC sat nh/ndbmet: 192.168.13.1 metric(131153920) 
+48   01:51:48.079 Find FS: 10.1.0.0/24 metric(131153920) 
+49   01:51:48.079 Rcv update met/succmet: metric(196689920) metric(131153920) 
+50   01:51:48.079 Rcv update dest/nh: 10.1.0.0/24 192.168.23.1 
+51   01:51:48.079 Metric set: 1.1.1.1/32 metric(131153920) 
+52   01:51:48.079 Route installing: 1.1.1.1/32 192.168.23.1 
+53   01:51:48.079 Route installed: 1.1.1.1/32 192.168.13.1 
+54   01:51:48.079 Route installing: 1.1.1.1/32 192.168.13.1 
+55   01:51:48.079 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+56   01:51:48.079 FC sat nh/ndbmet: 192.168.13.1 metric(131153920) 
+57   01:51:48.079 Find FS: 1.1.1.1/32 metric(131153920) 
+58   01:51:48.079 Rcv update met/succmet: metric(196689920) metric(131153920) 
+59   01:51:48.079 Rcv update dest/nh: 1.1.1.1/32 192.168.23.1 
+60   01:51:45.623 Change queue emptied, entries: 1 
+61   01:51:45.623 Metric set: 192.168.12.0/30 metric(196608000) 
+62   01:51:45.623 Update reason, delay: new if delay(2000000000) 
+63   01:51:45.623 Update sent, RD: 192.168.12.0/30 metric(196608000) 
+64   01:51:45.623 Route installed: 192.168.12.0/30 192.168.13.1 
+65   01:51:45.623 Route installing: 192.168.12.0/30 192.168.13.1 
+66   01:51:45.623 Route installed: 192.168.12.0/30 192.168.23.1 
+67   01:51:45.623 Route installing: 192.168.12.0/30 192.168.23.1 
+68   01:51:45.623 FC sat rdbmet/succmet: metric(196608000) metric(131072000) 
+69   01:51:45.623 FC sat nh/ndbmet: 192.168.23.1 metric(196608000) 
+70   01:51:45.623 Find FS: 192.168.12.0/30 metric(196608000) 
+71   01:51:45.623 Rcv update met/succmet: metric(196608000) metric(131072000) 
+72   01:51:45.623 Rcv update dest/nh: 192.168.12.0/30 192.168.13.1 
+73   01:51:33.738 Metric set: 1.1.1.1/32 metric(131153920) 
+74   01:51:33.738 Route installed: 1.1.1.1/32 192.168.13.1 
+75   01:51:33.738 Route installing: 1.1.1.1/32 192.168.13.1 
+76   01:51:33.737 RDB delete: 1.1.1.1/32 192.168.23.1 
+77   01:51:33.737 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+78   01:51:33.737 FC sat nh/ndbmet: 192.168.13.1 metric(131153920) 
+79   01:51:33.737 Find FS: 1.1.1.1/32 metric(131153920) 
+80   01:51:33.737 Rcv update met/succmet: metric(Infinity) metric(Infinity) 
+81   01:51:33.737 Rcv update dest/nh: 1.1.1.1/32 192.168.23.1 
+82   01:51:33.732 Poison squashed: 192.168.13.0/30 reverse 
+83   01:51:33.732 Ignored route, dup routerid int: 3.3.3.3 
+84   01:51:33.725 Metric set: 10.1.0.0/24 metric(131153920) 
+85   01:51:33.725 Route installed: 10.1.0.0/24 192.168.13.1 
+86   01:51:33.725 Route installing: 10.1.0.0/24 192.168.13.1 
+87   01:51:33.725 RDB delete: 10.1.0.0/24 192.168.23.1 
+88   01:51:33.725 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+89   01:51:33.725 FC sat nh/ndbmet: 192.168.13.1 metric(131153920) 
+90   01:51:33.725 Find FS: 10.1.0.0/24 metric(131153920) 
+91   01:51:33.725 Rcv update met/succmet: metric(Infinity) metric(Infinity) 
+92   01:51:33.725 Rcv update dest/nh: 10.1.0.0/24 192.168.23.1 
+93   01:51:22.906 Change queue emptied, entries: 1 
+94   01:51:22.906 Metric set: 2.2.2.2/32 metric(131153920) 
+95   01:51:22.906 Route installed: 2.2.2.2/32 192.168.23.1 
+96   01:51:22.906 Route installing: 2.2.2.2/32 192.168.23.1 
+97   01:51:22.906 RDB delete: 2.2.2.2/32 192.168.13.1 
+98   01:51:22.906 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+99   01:51:22.906 FC sat nh/ndbmet: 192.168.23.1 metric(131153920) 
+100  01:51:22.906 Find FS: 2.2.2.2/32 metric(131153920) 
+101  01:51:22.906 Rcv update met/succmet: metric(Infinity) metric(Infinity) 
+102  01:51:22.906 Rcv update dest/nh: 2.2.2.2/32 192.168.13.1 
+103  01:51:22.906 Metric set: 10.2.0.0/24 metric(131153920) 
+104  01:51:22.906 Route installed: 10.2.0.0/24 192.168.23.1 
+105  01:51:22.906 Route installing: 10.2.0.0/24 192.168.23.1 
+106  01:51:22.906 RDB delete: 10.2.0.0/24 192.168.13.1 
+107  01:51:22.906 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+108  01:51:22.906 FC sat nh/ndbmet: 192.168.23.1 metric(131153920) 
+109  01:51:22.906 Find FS: 10.2.0.0/24 metric(131153920) 
+110  01:51:22.906 Rcv update met/succmet: metric(Infinity) metric(Infinity) 
+111  01:51:22.906 Rcv update dest/nh: 10.2.0.0/24 192.168.13.1 
+112  01:51:22.906 Metric set: 192.168.12.0/30 metric(196608000) 
+113  01:51:22.906 Update reason, delay: lost if delay(2000000000) 
+114  01:51:22.906 Update sent, RD: 192.168.12.0/30 metric(196608000) 
+115  01:51:22.906 Route installed: 192.168.12.0/30 192.168.23.1 
+116  01:51:22.906 Route installing: 192.168.12.0/30 192.168.23.1 
+117  01:51:22.906 RDB delete: 192.168.12.0/30 192.168.13.1 
+118  01:51:22.906 FC sat rdbmet/succmet: metric(196608000) metric(131072000) 
+119  01:51:22.906 FC sat nh/ndbmet: 192.168.23.1 metric(196608000) 
+120  01:51:22.906 Find FS: 192.168.12.0/30 metric(196608000) 
+121  01:51:22.906 Rcv update met/succmet: metric(Infinity) metric(Infinity) 
+122  01:51:22.906 Rcv update dest/nh: 192.168.12.0/30 192.168.13.1 
+123  01:51:22.906 Ignored route, hopcount: 192.168.12.0 255 
+124  01:51:22.904 Poison squashed: 192.168.23.0/30 reverse 
+125  01:51:22.904 Ignored route, dup routerid int: 3.3.3.3 
+126  01:50:55.345 Poison squashed: 192.168.34.0/30 reverse 
+127  01:50:55.345 Ignored route, dup routerid int: 3.3.3.3 
+128  01:50:55.345 Metric set: 192.168.23.0/30 metric(131072000) 
+129  01:50:55.345 RDB delete: 192.168.23.0/30 192.168.13.1 
+130  01:50:55.345 FC sat rdbmet/succmet: metric(131072000) metric(0) 
+131  01:50:55.345 FC sat nh/ndbmet: 0.0.0.0 metric(131072000) 
+132  01:50:55.345 Find FS: 192.168.23.0/30 metric(131072000) 
+133  01:50:55.345 Rcv update met/succmet: metric(Infinity) metric(Infinity) 
+134  01:50:55.345 Rcv update dest/nh: 192.168.23.0/30 192.168.13.1 
+135  01:50:55.345 Poison squashed: 10.3.20.0/23 reverse 
+136  01:50:55.345 Ignored route, dup routerid int: 3.3.3.3 
+137  01:50:55.345 Poison squashed: 10.3.10.0/24 reverse 
+138  01:50:55.345 Ignored route, dup routerid int: 3.3.3.3 
+139  01:50:55.345 Poison squashed: 3.3.3.3/32 reverse 
+140  01:50:55.345 Ignored route, dup routerid int: 3.3.3.3 
+141  01:50:55.317 Poison squashed: 192.168.34.0/30 reverse 
+142  01:50:55.317 Ignored route, dup routerid int: 3.3.3.3 
+143  01:50:55.317 Poison squashed: 10.3.20.0/23 reverse 
+144  01:50:55.317 Ignored route, dup routerid int: 3.3.3.3 
+145  01:50:55.317 Poison squashed: 192.168.13.0/30 reverse 
+146  01:50:55.317 Poison squashed: 10.3.10.0/24 reverse 
+147  01:50:55.317 Ignored route, dup routerid int: 3.3.3.3 
+148  01:50:55.317 Poison squashed: 3.3.3.3/32 reverse 
+149  01:50:55.317 Ignored route, dup routerid int: 3.3.3.3 
+150  01:50:55.302 Change queue emptied, entries: 3 
+151  01:50:55.302 Metric set: 10.1.0.0/24 metric(131153920) 
+152  01:50:55.302 Route installing: 10.1.0.0/24 192.168.23.1 
+153  01:50:55.302 Route installed: 10.1.0.0/24 192.168.13.1 
+154  01:50:55.302 Route installing: 10.1.0.0/24 192.168.13.1 
+155  01:50:55.302 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+156  01:50:55.302 FC sat nh/ndbmet: 192.168.13.1 metric(131153920) 
+157  01:50:55.302 Find FS: 10.1.0.0/24 metric(131153920) 
+158  01:50:55.302 Rcv update met/succmet: metric(196689920) metric(131153920) 
+159  01:50:55.302 Rcv update dest/nh: 10.1.0.0/24 192.168.23.1 
+160  01:50:55.302 Metric set: 1.1.1.1/32 metric(131153920) 
+161  01:50:55.302 Route installing: 1.1.1.1/32 192.168.23.1 
+162  01:50:55.302 Route installed: 1.1.1.1/32 192.168.13.1 
+163  01:50:55.302 Route installing: 1.1.1.1/32 192.168.13.1 
+164  01:50:55.302 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+165  01:50:55.302 FC sat nh/ndbmet: 192.168.13.1 metric(131153920) 
+166  01:50:55.302 Find FS: 1.1.1.1/32 metric(131153920) 
+167  01:50:55.302 Rcv update met/succmet: metric(196689920) metric(131153920) 
+168  01:50:55.302 Rcv update dest/nh: 1.1.1.1/32 192.168.23.1 
+169  01:50:55.302 Metric set: 192.168.12.0/30 metric(196608000) 
+170  01:50:55.302 Update reason, delay: new if delay(2000000000) 
+171  01:50:55.302 Update sent, RD: 192.168.12.0/30 metric(196608000) 
+172  01:50:55.302 Route installed: 192.168.12.0/30 192.168.23.1 
+173  01:50:55.302 Route installing: 192.168.12.0/30 192.168.23.1 
+174  01:50:55.302 Route installed: 192.168.12.0/30 192.168.13.1 
+175  01:50:55.302 Route installing: 192.168.12.0/30 192.168.13.1 
+176  01:50:55.302 FC sat rdbmet/succmet: metric(196608000) metric(131072000) 
+177  01:50:55.302 FC sat nh/ndbmet: 192.168.13.1 metric(196608000) 
+178  01:50:55.302 Find FS: 192.168.12.0/30 metric(196608000) 
+179  01:50:55.302 Rcv update met/succmet: metric(196608000) metric(131072000) 
+180  01:50:55.302 Rcv update dest/nh: 192.168.12.0/30 192.168.23.1 
+181  01:50:55.302 Metric set: 10.2.0.0/24 metric(131153920) 
+182  01:50:55.302 Update reason, delay: new if delay(2001250000) 
+183  01:50:55.302 Update sent, RD: 10.2.0.0/24 metric(196689920) 
+184  01:50:55.302 Update reason, delay: metric chg delay(2001250000) 
+185  01:50:55.302 Update sent, RD: 10.2.0.0/24 metric(196689920) 
+186  01:50:55.302 Route installed: 10.2.0.0/24 192.168.23.1 
+187  01:50:55.302 Route installing: 10.2.0.0/24 192.168.23.1 
+188  01:50:55.302 Route installed: 10.2.0.0/24 192.168.13.1 
+189  01:50:55.302 Route installing: 10.2.0.0/24 192.168.13.1 
+190  01:50:55.302 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+191  01:50:55.302 FC sat nh/ndbmet: 192.168.23.1 metric(196689920) 
+192  01:50:55.302 Find FS: 10.2.0.0/24 metric(196689920) 
+193  01:50:55.302 Rcv update met/succmet: metric(131153920) metric(163840) 
+194  01:50:55.302 Rcv update dest/nh: 10.2.0.0/24 192.168.23.1 
+195  01:50:55.302 Metric set: 2.2.2.2/32 metric(131153920) 
+196  01:50:55.302 Update reason, delay: new if delay(2001250000) 
+197  01:50:55.302 Update sent, RD: 2.2.2.2/32 metric(196689920) 
+198  01:50:55.302 Update reason, delay: metric chg delay(2001250000) 
+199  01:50:55.302 Update sent, RD: 2.2.2.2/32 metric(196689920) 
+200  01:50:55.302 Route installed: 2.2.2.2/32 192.168.23.1 
+201  01:50:55.302 Route installing: 2.2.2.2/32 192.168.23.1 
+202  01:50:55.302 Route installed: 2.2.2.2/32 192.168.13.1 
+203  01:50:55.302 Route installing: 2.2.2.2/32 192.168.13.1 
+204  01:50:55.302 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+205  01:50:55.302 FC sat nh/ndbmet: 192.168.23.1 metric(196689920) 
+206  01:50:55.302 Find FS: 2.2.2.2/32 metric(196689920) 
+207  01:50:55.302 Rcv update met/succmet: metric(131153920) metric(163840) 
+208  01:50:55.302 Rcv update dest/nh: 2.2.2.2/32 192.168.23.1 
+209  01:50:55.234 Change queue emptied, entries: 5 
+210  01:50:55.234 Ignored route, metric: 192.168.34.0/30 metric(327680000) 
+211  01:50:55.234 Ignored route, dup routerid int: 3.3.3.3 
+212  01:50:55.234 Ignored route, metric: 10.3.20.0/23 metric(262225920) 
+213  01:50:55.234 Ignored route, dup routerid int: 3.3.3.3 
+214  01:50:55.234 Ignored route, metric: 10.3.10.0/24 metric(262225920) 
+215  01:50:55.234 Ignored route, dup routerid int: 3.3.3.3 
+216  01:50:55.234 Ignored route, metric: 3.3.3.3/32 metric(262225920) 
+217  01:50:55.234 Ignored route, dup routerid int: 3.3.3.3 
+218  01:50:55.234 Metric set: 192.168.23.0/30 metric(131072000) 
+219  01:50:55.234 Route installing: 192.168.23.0/30 192.168.13.1 
+220  01:50:55.234 FC sat rdbmet/succmet: metric(131072000) metric(0) 
+221  01:50:55.234 FC sat nh/ndbmet: 0.0.0.0 metric(131072000) 
+222  01:50:55.234 Find FS: 192.168.23.0/30 metric(131072000) 
+223  01:50:55.234 Rcv update met/succmet: metric(262144000) metric(196608000) 
+224  01:50:55.234 Rcv update dest/nh: 192.168.23.0/30 192.168.13.1 
+225  01:50:55.234 Metric set: 10.2.0.0/24 metric(196689920) 
+226  01:50:55.234 Update reason, delay: new if delay(Infinity) 
+227  01:50:55.234 Update sent, RD: 10.2.0.0/24 metric(Infinity) 
+228  01:50:55.234 Update reason, delay: metric chg delay(Infinity) 
+229  01:50:55.234 Update sent, RD: 10.2.0.0/24 metric(Infinity) 
+230  01:50:55.234 Route installed: 10.2.0.0/24 192.168.13.1 
+231  01:50:55.234 Route installing: 10.2.0.0/24 192.168.13.1 
+232  01:50:55.234 Find FS: 10.2.0.0/24 metric(Infinity) 
+233  01:50:55.234 Rcv update met/succmet: metric(196689920) metric(131153920) 
+234  01:50:55.234 Rcv update dest/nh: 10.2.0.0/24 192.168.13.1 
+235  01:50:55.234 Metric set: 10.2.0.0/24 metric(Infinity) 
+236  01:50:55.234 Metric set: 2.2.2.2/32 metric(196689920) 
+237  01:50:55.234 Update reason, delay: new if delay(Infinity) 
+238  01:50:55.234 Update sent, RD: 2.2.2.2/32 metric(Infinity) 
+239  01:50:55.234 Update reason, delay: metric chg delay(Infinity) 
+240  01:50:55.234 Update sent, RD: 2.2.2.2/32 metric(Infinity) 
+241  01:50:55.234 Route installed: 2.2.2.2/32 192.168.13.1 
+242  01:50:55.234 Route installing: 2.2.2.2/32 192.168.13.1 
+243  01:50:55.234 Find FS: 2.2.2.2/32 metric(Infinity) 
+244  01:50:55.234 Rcv update met/succmet: metric(196689920) metric(131153920) 
+245  01:50:55.234 Rcv update dest/nh: 2.2.2.2/32 192.168.13.1 
+246  01:50:55.234 Metric set: 2.2.2.2/32 metric(Infinity) 
+247  01:50:55.234 Metric set: 192.168.12.0/30 metric(196608000) 
+248  01:50:55.234 Update reason, delay: new if delay(Infinity) 
+249  01:50:55.234 Update sent, RD: 192.168.12.0/30 metric(Infinity) 
+250  01:50:55.234 Update reason, delay: metric chg delay(Infinity) 
+251  01:50:55.234 Update sent, RD: 192.168.12.0/30 metric(Infinity) 
+252  01:50:55.234 Route installed: 192.168.12.0/30 192.168.13.1 
+253  01:50:55.234 Route installing: 192.168.12.0/30 192.168.13.1 
+254  01:50:55.234 Find FS: 192.168.12.0/30 metric(Infinity) 
+255  01:50:55.234 Rcv update met/succmet: metric(196608000) metric(131072000) 
+256  01:50:55.234 Rcv update dest/nh: 192.168.12.0/30 192.168.13.1 
+257  01:50:55.234 Metric set: 192.168.12.0/30 metric(Infinity) 
+258  01:50:55.234 Metric set: 10.1.0.0/24 metric(131153920) 
+259  01:50:55.234 Update reason, delay: new if delay(Infinity) 
+260  01:50:55.234 Update sent, RD: 10.1.0.0/24 metric(Infinity) 
+261  01:50:55.234 Update reason, delay: metric chg delay(Infinity) 
+262  01:50:55.234 Update sent, RD: 10.1.0.0/24 metric(Infinity) 
+263  01:50:55.234 Route installed: 10.1.0.0/24 192.168.13.1 
+264  01:50:55.234 Route installing: 10.1.0.0/24 192.168.13.1 
+265  01:50:55.234 Find FS: 10.1.0.0/24 metric(Infinity) 
+266  01:50:55.234 Rcv update met/succmet: metric(131153920) metric(163840) 
+267  01:50:55.234 Rcv update dest/nh: 10.1.0.0/24 192.168.13.1 
+268  01:50:55.234 Metric set: 10.1.0.0/24 metric(Infinity) 
+269  01:50:55.234 Metric set: 1.1.1.1/32 metric(131153920) 
+270  01:50:55.234 Update reason, delay: new if delay(Infinity) 
+271  01:50:55.234 Update sent, RD: 1.1.1.1/32 metric(Infinity) 
+272  01:50:55.234 Update reason, delay: metric chg delay(Infinity) 
+273  01:50:55.234 Update sent, RD: 1.1.1.1/32 metric(Infinity) 
+274  01:50:55.234 Route installed: 1.1.1.1/32 192.168.13.1 
+275  01:50:55.234 Route installing: 1.1.1.1/32 192.168.13.1 
+276  01:50:55.234 Find FS: 1.1.1.1/32 metric(Infinity) 
+277  01:50:55.234 Rcv update met/succmet: metric(131153920) metric(163840) 
+278  01:50:55.234 Rcv update dest/nh: 1.1.1.1/32 192.168.13.1 
+279  01:50:55.234 Metric set: 1.1.1.1/32 metric(Infinity) 
+280  01:50:55.230 Rcv peer INIT: 192.168.13.1 Ethernet0/1 
+281  01:50:55.197 Rcv peer INIT: 192.168.23.1 Ethernet0/2 
+282  01:50:51.452 Poison squashed: 192.168.23.0/30 reverse 
+283  01:50:51.452 Ignored route, dup routerid int: 3.3.3.3 
+284  01:50:51.452 Poison squashed: 192.168.13.0/30 reverse 
+285  01:50:51.452 Ignored route, dup routerid int: 3.3.3.3 
+286  01:50:51.452 Poison squashed: 10.3.21.0/24 reverse 
+287  01:50:51.452 Ignored route, dup routerid int: 3.3.3.3 
+288  01:50:51.452 Poison squashed: 10.3.20.0/24 reverse 
+289  01:50:51.452 Ignored route, dup routerid int: 3.3.3.3 
+290  01:50:51.452 Poison squashed: 10.3.10.0/24 reverse 
+291  01:50:51.452 Ignored route, dup routerid int: 3.3.3.3 
+292  01:50:51.452 Poison squashed: 3.3.3.3/32 reverse 
+293  01:50:51.452 Ignored route, dup routerid int: 3.3.3.3 
+294  01:50:51.340 Change queue emptied, entries: 2 
+295  01:50:51.340 Metric set: 10.4.0.0/24 metric(131153920) 
+296  01:50:51.340 Update reason, delay: new if delay(Infinity) 
+297  01:50:51.340 Update sent, RD: 10.4.0.0/24 metric(Infinity) 
+298  01:50:51.340 Update reason, delay: metric chg delay(Infinity) 
+299  01:50:51.340 Update sent, RD: 10.4.0.0/24 metric(Infinity) 
+300  01:50:51.340 Route installed: 10.4.0.0/24 192.168.34.2 
+301  01:50:51.340 Route installing: 10.4.0.0/24 192.168.34.2 
+302  01:50:51.340 Find FS: 10.4.0.0/24 metric(Infinity) 
+303  01:50:51.340 Rcv update met/succmet: metric(131153920) metric(163840) 
+304  01:50:51.340 Rcv update dest/nh: 10.4.0.0/24 192.168.34.2 
+305  01:50:51.340 Metric set: 10.4.0.0/24 metric(Infinity) 
+306  01:50:51.340 Metric set: 4.4.4.4/32 metric(131153920) 
+307  01:50:51.340 Update reason, delay: new if delay(Infinity) 
+308  01:50:51.340 Update sent, RD: 4.4.4.4/32 metric(Infinity) 
+309  01:50:51.340 Update reason, delay: metric chg delay(Infinity) 
+310  01:50:51.340 Update sent, RD: 4.4.4.4/32 metric(Infinity) 
+311  01:50:51.340 Route installed: 4.4.4.4/32 192.168.34.2 
+312  01:50:51.340 Route installing: 4.4.4.4/32 192.168.34.2 
+313  01:50:51.340 Find FS: 4.4.4.4/32 metric(Infinity) 
+314  01:50:51.340 Rcv update met/succmet: metric(131153920) metric(163840) 
+315  01:50:51.340 Rcv update dest/nh: 4.4.4.4/32 192.168.34.2 
+316  01:50:51.340 Metric set: 4.4.4.4/32 metric(Infinity) 
+317  01:50:51.337 Rcv peer INIT: 192.168.34.2 Ethernet0/3 
+318  01:50:50.855 NDB delete: 1.1.1.1/32 1 
+319  01:50:50.855 NDB delete: 10.1.0.0/24 1 
+320  01:50:50.855 NDB delete: 192.168.12.0/30 1 
+321  01:50:50.855 NDB delete: 4.4.4.4/32 1 
+322  01:50:50.855 Poison squashed: 4.4.4.4/32 rt net gone 
+323  01:50:50.855 RDB delete: 4.4.4.4/32 192.168.34.2 
+324  01:50:50.855 Not active net/1=SH: 4.4.4.4/32 0 
+325  01:50:50.855 FC not sat Dmin/met: metric(Infinity) metric(131153920) 
+326  01:50:50.855 Find FS: 4.4.4.4/32 metric(131153920) 
+327  01:50:50.854 NDB delete: 10.4.0.0/24 1 
+328  01:50:50.854 Poison squashed: 10.4.0.0/24 rt net gone 
+329  01:50:50.854 RDB delete: 10.4.0.0/24 192.168.34.2 
+330  01:50:50.854 Not active net/1=SH: 10.4.0.0/24 0 
+331  01:50:50.854 FC not sat Dmin/met: metric(Infinity) metric(131153920) 
+332  01:50:50.854 Find FS: 10.4.0.0/24 metric(131153920) 
+333  01:50:50.854 Metric set: 1.1.1.1/32 metric(Infinity) 
+334  01:50:50.854 Poison squashed: 1.1.1.1/32 rt net gone 
+335  01:50:50.854 RDB delete: 1.1.1.1/32 192.168.23.1 
+336  01:50:50.854 Not active net/1=SH: 1.1.1.1/32 0 
+337  01:50:50.854 FC not sat Dmin/met: metric(Infinity) metric(196689920) 
+338  01:50:50.854 Find FS: 1.1.1.1/32 metric(196689920) 
+339  01:50:50.854 NDB delete: 2.2.2.2/32 1 
+340  01:50:50.854 Poison squashed: 2.2.2.2/32 rt net gone 
+341  01:50:50.854 RDB delete: 2.2.2.2/32 192.168.23.1 
+342  01:50:50.854 Not active net/1=SH: 2.2.2.2/32 0 
+343  01:50:50.854 FC not sat Dmin/met: metric(Infinity) metric(131153920) 
+344  01:50:50.854 Find FS: 2.2.2.2/32 metric(131153920) 
+345  01:50:50.854 NDB delete: 10.2.0.0/24 1 
+346  01:50:50.854 Poison squashed: 10.2.0.0/24 rt net gone 
+347  01:50:50.854 RDB delete: 10.2.0.0/24 192.168.23.1 
+348  01:50:50.854 Not active net/1=SH: 10.2.0.0/24 0 
+349  01:50:50.854 FC not sat Dmin/met: metric(Infinity) metric(131153920) 
+350  01:50:50.854 Find FS: 10.2.0.0/24 metric(131153920) 
+351  01:50:50.854 Metric set: 10.1.0.0/24 metric(Infinity) 
+352  01:50:50.854 Poison squashed: 10.1.0.0/24 rt net gone 
+353  01:50:50.854 RDB delete: 10.1.0.0/24 192.168.23.1 
+354  01:50:50.854 Not active net/1=SH: 10.1.0.0/24 0 
+355  01:50:50.854 FC not sat Dmin/met: metric(Infinity) metric(196689920) 
+356  01:50:50.854 Find FS: 10.1.0.0/24 metric(196689920) 
+357  01:50:50.854 Metric set: 192.168.12.0/30 metric(Infinity) 
+358  01:50:50.854 Poison squashed: 192.168.12.0/30 rt net gone 
+359  01:50:50.854 RDB delete: 192.168.12.0/30 192.168.23.1 
+360  01:50:50.854 Not active net/1=SH: 192.168.12.0/30 0 
+361  01:50:50.854 FC not sat Dmin/met: metric(Infinity) metric(196608000) 
+362  01:50:50.854 Find FS: 192.168.12.0/30 metric(196608000) 
+363  01:50:50.854 Change queue emptied, entries: 3 
+364  01:50:50.854 Metric set: 1.1.1.1/32 metric(196689920) 
+365  01:50:50.854 Update reason, delay: new if delay(1001250000) 
+366  01:50:50.854 Update sent, RD: 1.1.1.1/32 metric(131153920) 
+367  01:50:50.854 Update reason, delay: metric chg delay(1001250000) 
+368  01:50:50.854 Update sent, RD: 1.1.1.1/32 metric(131153920) 
+369  01:50:50.854 Route installed: 1.1.1.1/32 192.168.23.1 
+370  01:50:50.854 Route installing: 1.1.1.1/32 192.168.23.1 
+371  01:50:50.854 RDB delete: 1.1.1.1/32 192.168.13.1 
+372  01:50:50.854 Not active net/1=SH: 1.1.1.1/32 0 
+373  01:50:50.854 FC not sat Dmin/met: metric(196689920) metric(131153920) 
+374  01:50:50.854 Find FS: 1.1.1.1/32 metric(131153920) 
+375  01:50:50.853 RDB delete: 2.2.2.2/32 192.168.13.1 
+376  01:50:50.853 RDB delete: 10.2.0.0/24 192.168.13.1 
+377  01:50:50.853 Metric set: 10.1.0.0/24 metric(196689920) 
+378  01:50:50.853 Update reason, delay: new if delay(1001250000) 
+379  01:50:50.853 Update sent, RD: 10.1.0.0/24 metric(131153920) 
+380  01:50:50.853 Update reason, delay: metric chg delay(1001250000) 
+381  01:50:50.853 Update sent, RD: 10.1.0.0/24 metric(131153920) 
+382  01:50:50.853 Route installed: 10.1.0.0/24 192.168.23.1 
+383  01:50:50.853 Route installing: 10.1.0.0/24 192.168.23.1 
+384  01:50:50.853 RDB delete: 10.1.0.0/24 192.168.13.1 
+385  01:50:50.853 Not active net/1=SH: 10.1.0.0/24 0 
+386  01:50:50.853 FC not sat Dmin/met: metric(196689920) metric(131153920) 
+387  01:50:50.853 Find FS: 10.1.0.0/24 metric(131153920) 
+388  01:50:50.853 Metric set: 192.168.12.0/30 metric(196608000) 
+389  01:50:50.853 Update reason, delay: lost if delay(2000000000) 
+390  01:50:50.853 Update sent, RD: 192.168.12.0/30 metric(196608000) 
+391  01:50:50.853 Route installed: 192.168.12.0/30 192.168.23.1 
+392  01:50:50.853 Route installing: 192.168.12.0/30 192.168.23.1 
+393  01:50:50.853 RDB delete: 192.168.12.0/30 192.168.13.1 
+394  01:50:50.853 FC sat rdbmet/succmet: metric(196608000) metric(131072000) 
+395  01:50:50.853 FC sat nh/ndbmet: 192.168.23.1 metric(196608000) 
+396  01:50:50.853 Find FS: 192.168.12.0/30 metric(196608000) 
+397  01:50:50.382 Local rt change: 10.3.20.0/23 Summary 
+398  01:50:50.382 min metric: metric(163840) 
+399  01:50:50.381 Get sum metric: 10.3.20.0/23 
+400  01:50:50.381 added/metric: TRUE metric(Infinity) 
+401  01:50:50.381 Process summary: 10.3.20.0/23 
+402  01:50:50.381 Conn rt change: 192.168.23.0/30 Ethernet0/2 
+403  01:50:50.381 Lost route 1=forceactv: 192.168.23.0/30 0 
+404  01:50:50.381 Conn rt change: 192.168.23.0/30 Ethernet0/2 
+405  01:50:50.381 i/f delayed net add: 192.168.23.2 Ethernet0/2 
+406  01:50:50.161 Local rt change: 10.3.20.0/23 Summary 
+407  01:50:50.161 min metric: metric(163840) 
+408  01:50:50.160 Get sum metric: 10.3.20.0/23 
+409  01:50:50.160 added/metric: TRUE metric(Infinity) 
+410  01:50:50.160 Process summary: 10.3.20.0/23 
+411  01:50:50.160 Conn rt change: 192.168.13.0/30 Ethernet0/1 
+412  01:50:50.160 Lost route 1=forceactv: 192.168.13.0/30 0 
+413  01:50:50.160 Conn rt change: 192.168.13.0/30 Ethernet0/1 
+414  01:50:50.160 i/f delayed net add: 192.168.13.2 Ethernet0/1 
+415  01:50:22.817 Poison squashed: 10.4.0.0/24 reverse 
+416  01:50:22.817 Poison squashed: 10.4.0.0/24 reverse 
+417  01:50:22.792 Change queue emptied, entries: 1 
+418  01:50:22.792 Metric set: 10.4.0.0/24 metric(131153920) 
+419  01:50:22.792 Update reason, delay: new if delay(Infinity) 
+420  01:50:22.792 Update sent, RD: 10.4.0.0/24 metric(Infinity) 
+421  01:50:22.792 Update reason, delay: metric chg delay(Infinity) 
+422  01:50:22.792 Update sent, RD: 10.4.0.0/24 metric(Infinity) 
+423  01:50:22.792 Route installed: 10.4.0.0/24 192.168.34.2 
+424  01:50:22.792 Route installing: 10.4.0.0/24 192.168.34.2 
+425  01:50:22.792 Find FS: 10.4.0.0/24 metric(Infinity) 
+426  01:50:22.792 Rcv update met/succmet: metric(131153920) metric(163840) 
+427  01:50:22.792 Rcv update dest/nh: 10.4.0.0/24 192.168.34.2 
+428  01:50:22.792 Metric set: 10.4.0.0/24 metric(Infinity) 
+429  01:50:00.048 NDB delete: 10.4.0.0/24 1 
+430  01:50:00.048 RDB delete: 10.4.0.0/24 192.168.34.2 
+431  01:50:00.031 State change: Successor Origin Local origin 
+432  01:50:00.031 Metric set: 10.4.0.0/24 metric(Infinity) 
+433  01:50:00.031 Poison squashed: 10.4.0.0/24 lost if 
+434  01:50:00.031 Poison squashed: 10.4.0.0/24 rt net gone 
+435  01:50:00.031 Route installing: 10.4.0.0/24 192.168.34.2 
+436  01:50:00.031 RDB delete: 10.4.0.0/24 192.168.23.1 
+437  01:50:00.031 Send reply: 10.4.0.0/24 192.168.34.2 
+438  01:50:00.031 Find FS: 10.4.0.0/24 metric(Infinity) 
+439  01:50:00.031 Free reply status: 10.4.0.0/24 
+440  01:50:00.031 Clr handle num/bits: 0 0x0 
+441  01:50:00.031 Clr handle dest/cnt: 10.4.0.0/24 0 
+442  01:50:00.031 Rcv reply met/succ met: metric(Infinity) metric(Infinity) 
+443  01:50:00.031 Rcv reply dest/nh: 10.4.0.0/24 192.168.23.1 
+444  01:50:00.031 Ignored route, hopcount: 10.4.0.0 255 
+445  01:50:00.029 RDB delete: 10.4.0.0/24 192.168.13.1 
+446  01:50:00.029 Clr handle num/bits: 2 0x1 
+447  01:50:00.029 Clr handle dest/cnt: 10.4.0.0/24 1 
+448  01:50:00.029 Rcv reply met/succ met: metric(Infinity) metric(Infinity) 
+449  01:50:00.029 Rcv reply dest/nh: 10.4.0.0/24 192.168.13.1 
+450  01:50:00.029 Ignored route, hopcount: 10.4.0.0 255 
+451  01:49:59.989 State change: Local origin Successor Origin 
+452  01:49:59.989 Metric set: 10.4.0.0/24 metric(Infinity) 
+453  01:49:59.989 Active net/peers: 10.4.0.0/24 2 
+454  01:49:59.989 FC not sat Dmin/met: metric(Infinity) metric(131153920) 
+455  01:49:59.989 Find FS: 10.4.0.0/24 metric(131153920) 
+456  01:49:59.989 Rcv query met/succ met: metric(Infinity) metric(Infinity) 
+457  01:49:59.989 Rcv query dest/nh: 10.4.0.0/24 192.168.34.2 
+458  01:49:59.989 Ignored route, hopcount: 10.4.0.0 255 
+459  01:49:37.679 Poison squashed: 192.168.23.0/30 reverse 
+460  01:49:37.679 Metric set: 10.2.0.0/24 metric(131153920) 
+461  01:49:37.679 Route installing: 10.2.0.0/24 192.168.13.1 
+462  01:49:37.679 Route installed: 10.2.0.0/24 192.168.23.1 
+463  01:49:37.679 Route installing: 10.2.0.0/24 192.168.23.1 
+464  01:49:37.679 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+465  01:49:37.679 FC sat nh/ndbmet: 192.168.23.1 metric(131153920) 
+466  01:49:37.679 Find FS: 10.2.0.0/24 metric(131153920) 
+467  01:49:37.679 Rcv update met/succmet: metric(196689920) metric(131153920) 
+468  01:49:37.679 Rcv update dest/nh: 10.2.0.0/24 192.168.13.1 
+469  01:49:37.679 Metric set: 2.2.2.2/32 metric(131153920) 
+470  01:49:37.679 Route installing: 2.2.2.2/32 192.168.13.1 
+471  01:49:37.679 Route installed: 2.2.2.2/32 192.168.23.1 
+472  01:49:37.679 Route installing: 2.2.2.2/32 192.168.23.1 
+473  01:49:37.679 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+474  01:49:37.679 FC sat nh/ndbmet: 192.168.23.1 metric(131153920) 
+475  01:49:37.679 Find FS: 2.2.2.2/32 metric(131153920) 
+476  01:49:37.679 Rcv update met/succmet: metric(196689920) metric(131153920) 
+477  01:49:37.679 Rcv update dest/nh: 2.2.2.2/32 192.168.13.1 
+478  01:49:34.680 Poison squashed: 192.168.13.0/30 reverse 
+479  01:49:34.680 Metric set: 10.1.0.0/24 metric(131153920) 
+480  01:49:34.680 Route installing: 10.1.0.0/24 192.168.23.1 
+481  01:49:34.680 Route installed: 10.1.0.0/24 192.168.13.1 
+482  01:49:34.680 Route installing: 10.1.0.0/24 192.168.13.1 
+483  01:49:34.680 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+484  01:49:34.680 FC sat nh/ndbmet: 192.168.13.1 metric(131153920) 
+485  01:49:34.680 Find FS: 10.1.0.0/24 metric(131153920) 
+486  01:49:34.680 Rcv update met/succmet: metric(196689920) metric(131153920) 
+487  01:49:34.680 Rcv update dest/nh: 10.1.0.0/24 192.168.23.1 
+488  01:49:34.680 Metric set: 1.1.1.1/32 metric(131153920) 
+489  01:49:34.680 Route installing: 1.1.1.1/32 192.168.23.1 
+490  01:49:34.680 Route installed: 1.1.1.1/32 192.168.13.1 
+491  01:49:34.680 Route installing: 1.1.1.1/32 192.168.13.1 
+492  01:49:34.680 FC sat rdbmet/succmet: metric(131153920) metric(163840) 
+493  01:49:34.680 FC sat nh/ndbmet: 192.168.13.1 metric(131153920) 
+494  01:49:34.680 Find FS: 1.1.1.1/32 metric(131153920) 
+495  01:49:34.680 Rcv update met/succmet: metric(196689920) metric(131153920) 
+496  01:49:34.680 Rcv update dest/nh: 1.1.1.1/32 192.168.23.1 
+497  01:49:30.859 Change queue emptied, entries: 1 
+498  01:49:30.859 Metric set: 192.168.12.0/30 metric(196608000) 
+499  01:49:30.859 Update reason, delay: new if delay(2000000000) 
+500  01:49:30.859 Update sent, RD: 192.168.12.0/30 metric(196608000)

@@ -1,0 +1,16 @@
+EIGRP-IPv4 VR(LAB) Address-Family Neighbors for AS(100)
+H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq
+                                                   (sec)         (ms)       Cnt Num
+0   192.168.13.2            Et0/1                    14 00:00:18    1   100  0  156
+   Version 28.0/2.0, Retrans: 0, Retries: 0, Prefixes: 5
+   Topology-ids from peer - 0 
+   Topologies advertised to peer:   base
+
+   Stub Peer Advertising (CONNECTED SUMMARY ) Routes
+   Suppressing queries
+1   192.168.12.2            Et0/2                    14 00:00:35    1   100  0  113
+   Version 28.0/2.0, Retrans: 1, Retries: 0, Prefixes: 7
+   Topology-ids from peer - 0 
+   Topologies advertised to peer:   base
+
+Max Nbrs: 0, Current Nbrs: 0

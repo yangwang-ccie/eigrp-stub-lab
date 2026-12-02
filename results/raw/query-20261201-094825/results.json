@@ -1,0 +1,396 @@
+[
+ {
+  "delta": {
+   "HUB1": {
+    "q_sent": 1,
+    "q_rcvd": 0,
+    "r_sent": 0,
+    "r_rcvd": 1
+   },
+   "HUB2": {
+    "q_sent": 1,
+    "q_rcvd": 0,
+    "r_sent": 0,
+    "r_rcvd": 1
+   },
+   "SPOKE": {
+    "q_sent": 0,
+    "q_rcvd": 2,
+    "r_sent": 2,
+    "r_rcvd": 0
+   },
+   "SITE-R2": {
+    "q_sent": 0,
+    "q_rcvd": 0,
+    "r_sent": 0,
+    "r_rcvd": 0
+   }
+  },
+  "debug": {
+   "HUB1": [
+    "*Dec  1 01:49:08.235: EIGRP: Enqueueing QUERY on Et0/1 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 162-164",
+    "*Dec  1 01:49:08.236: EIGRP: Sending QUERY on Et0/1 - paklen 134 tid 0",
+    "*Dec  1 01:49:08.249: EIGRP: Received REPLY on Et0/1 - paklen 134 nbr 192.168.13.2"
+   ],
+   "HUB2": [
+    "*Dec  1 01:49:20.396: EIGRP: Enqueueing QUERY on Et0/1 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 147-148",
+    "*Dec  1 01:49:20.397: EIGRP: Sending QUERY on Et0/1 - paklen 89 tid 0",
+    "*Dec  1 01:49:20.413: EIGRP: Received REPLY on Et0/1 - paklen 89 nbr 192.168.23.2"
+   ],
+   "SPOKE": [
+    "*Dec  1 01:49:08.236: EIGRP: Received QUERY on Et0/1 - paklen 134 nbr 192.168.13.1",
+    "*Dec  1 01:49:08.246: EIGRP: Enqueueing REPLY on Et0/1 - paklen 0 nbr 192.168.13.1 tid 0 iidbQ un/rely 0/1 peerQ un/rely 0/0 serno 95-97",
+    "*Dec  1 01:49:08.249: EIGRP: Sending REPLY on Et0/1 - paklen 134 nbr 192.168.13.1 tid 0",
+    "*Dec  1 01:49:20.399: EIGRP: Received QUERY on Et0/2 - paklen 89 nbr 192.168.23.1",
+    "*Dec  1 01:49:20.410: EIGRP: Enqueueing REPLY on Et0/2 - paklen 0 nbr 192.168.23.1 tid 0 iidbQ un/rely 0/1 peerQ un/rely 0/0 serno 99-100",
+    "*Dec  1 01:49:20.413: EIGRP: Sending REPLY on Et0/2 - paklen 89 nbr 192.168.23.1 tid 0"
+   ],
+   "SITE-R2": []
+  },
+  "hub1_routes_during": [
+   "10.2.0.0/24",
+   "10.3.10.0/24",
+   "10.3.20.0/23",
+   "10.4.0.0/24",
+   "172.16.3.0/24",
+   "192.168.12.0/30",
+   "192.168.23.0/30",
+   "192.168.34.0/30",
+   "2.2.2.2/32",
+   "3.3.3.3/32",
+   "4.4.4.4/32"
+  ],
+  "config": "S0",
+  "title": "no stub",
+  "trigger": "A",
+  "trigger_desc": "HUB1-HUB2 link down (hub-side loss)"
+ },
+ {
+  "delta": {
+   "HUB1": {
+    "q_sent": 1,
+    "q_rcvd": 2,
+    "r_sent": 2,
+    "r_rcvd": 1
+   },
+   "HUB2": {
+    "q_sent": 1,
+    "q_rcvd": 2,
+    "r_sent": 2,
+    "r_rcvd": 1
+   },
+   "SPOKE": {
+    "q_sent": 2,
+    "q_rcvd": 1,
+    "r_sent": 1,
+    "r_rcvd": 2
+   },
+   "SITE-R2": {
+    "q_sent": 1,
+    "q_rcvd": 0,
+    "r_sent": 0,
+    "r_rcvd": 1
+   }
+  },
+  "debug": {
+   "HUB1": [
+    "*Dec  1 01:50:00.000: EIGRP: Received QUERY on Et0/1 - paklen 44 nbr 192.168.13.2",
+    "*Dec  1 01:50:00.011: EIGRP: Enqueueing QUERY on Et0/1 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 174-174",
+    "*Dec  1 01:50:00.011: EIGRP: Enqueueing QUERY on Et0/2 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 174-174",
+    "*Dec  1 01:50:00.012: EIGRP: Sending QUERY on Et0/2 - paklen 44 tid 0",
+    "*Dec  1 01:50:00.012: EIGRP: Received QUERY on Et0/2 - paklen 44 nbr 192.168.12.2",
+    "*Dec  1 01:50:00.016: EIGRP: Received REPLY on Et0/2 - paklen 44 nbr 192.168.12.2",
+    "*Dec  1 01:50:00.016: EIGRP: Enqueueing REPLY on Et0/2 - paklen 0 nbr 192.168.12.2 tid 0 iidbQ un/rely 0/1 peerQ un/rely 0/0 serno 175-175",
+    "*Dec  1 01:50:00.018: EIGRP: Sending REPLY on Et0/2 - paklen 44 nbr 192.168.12.2 tid 0",
+    "*Dec  1 01:50:00.026: EIGRP: Enqueueing REPLY on Et0/1 - paklen 0 nbr 192.168.13.2 tid 0 iidbQ un/rely 0/1 peerQ un/rely 0/0 serno 176-176",
+    "*Dec  1 01:50:00.029: EIGRP: Sending REPLY on Et0/1 - paklen 44 nbr 192.168.13.2 tid 0"
+   ],
+   "HUB2": [
+    "*Dec  1 01:50:00.000: EIGRP: Received QUERY on Et0/1 - paklen 44 nbr 192.168.23.2",
+    "*Dec  1 01:50:00.010: EIGRP: Enqueueing QUERY on Et0/2 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 155-155",
+    "*Dec  1 01:50:00.010: EIGRP: Enqueueing QUERY on Et0/1 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 155-155",
+    "*Dec  1 01:50:00.012: EIGRP: Sending QUERY on Et0/2 - paklen 44 tid 0",
+    "*Dec  1 01:50:00.012: EIGRP: Received QUERY on Et0/2 - paklen 44 nbr 192.168.12.1",
+    "*Dec  1 01:50:00.014: EIGRP: Enqueueing REPLY on Et0/2 - paklen 0 nbr 192.168.12.1 tid 0 iidbQ un/rely 0/1 peerQ un/rely 1/0 serno 156-156",
+    "*Dec  1 01:50:00.016: EIGRP: Sending REPLY on Et0/2 - paklen 44 nbr 192.168.12.1 tid 0",
+    "*Dec  1 01:50:00.018: EIGRP: Received REPLY on Et0/2 - paklen 44 nbr 192.168.12.1",
+    "*Dec  1 01:50:00.028: EIGRP: Enqueueing REPLY on Et0/1 - paklen 0 nbr 192.168.23.2 tid 0 iidbQ un/rely 0/1 peerQ un/rely 0/0 serno 157-157",
+    "*Dec  1 01:50:00.030: EIGRP: Sending REPLY on Et0/1 - paklen 44 nbr 192.168.23.2 tid 0"
+   ],
+   "SPOKE": [
+    "*Dec  1 01:49:59.989: EIGRP: Received QUERY on Et0/3 - paklen 44 nbr 192.168.34.2",
+    "*Dec  1 01:49:59.999: EIGRP: Enqueueing QUERY on Et0/3 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 103-103",
+    "*Dec  1 01:49:59.999: EIGRP: Enqueueing QUERY on Et0/2 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 103-103",
+    "*Dec  1 01:49:59.999: EIGRP: Enqueueing QUERY on Et0/1 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 103-103",
+    "*Dec  1 01:50:00.000: EIGRP: Sending QUERY on Et0/2 - paklen 44 tid 0",
+    "*Dec  1 01:50:00.000: EIGRP: Sending QUERY on Et0/1 - paklen 44 tid 0",
+    "*Dec  1 01:50:00.029: EIGRP: Received REPLY on Et0/1 - paklen 44 nbr 192.168.13.1",
+    "*Dec  1 01:50:00.031: EIGRP: Received REPLY on Et0/2 - paklen 44 nbr 192.168.23.1",
+    "*Dec  1 01:50:00.041: EIGRP: Enqueueing REPLY on Et0/3 - paklen 0 nbr 192.168.34.2 tid 0 iidbQ un/rely 0/1 peerQ un/rely 0/0 serno 104-104",
+    "*Dec  1 01:50:00.044: EIGRP: Sending REPLY on Et0/3 - paklen 44 nbr 192.168.34.2 tid 0"
+   ],
+   "SITE-R2": [
+    "*Dec  1 01:49:59.988: EIGRP: Enqueueing QUERY on Et0/1 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 75-75",
+    "*Dec  1 01:49:59.989: EIGRP: Sending QUERY on Et0/1 - paklen 44 tid 0",
+    "*Dec  1 01:50:00.046: EIGRP: Received REPLY on Et0/1 - paklen 44 nbr 192.168.34.1"
+   ]
+  },
+  "hub1_routes_during": [
+   "10.2.0.0/24",
+   "10.3.10.0/24",
+   "10.3.20.0/23",
+   "172.16.3.0/24",
+   "192.168.23.0/30",
+   "192.168.34.0/30",
+   "2.2.2.2/32",
+   "3.3.3.3/32",
+   "4.4.4.4/32"
+  ],
+  "config": "S0",
+  "title": "no stub",
+  "trigger": "B",
+  "trigger_desc": "SITE-R2 LAN down (branch-side loss)"
+ },
+ {
+  "delta": {
+   "HUB1": {
+    "q_sent": 0,
+    "q_rcvd": 0,
+    "r_sent": 0,
+    "r_rcvd": 0
+   },
+   "HUB2": {
+    "q_sent": 0,
+    "q_rcvd": 0,
+    "r_sent": 0,
+    "r_rcvd": 0
+   },
+   "SPOKE": {
+    "q_sent": 0,
+    "q_rcvd": 0,
+    "r_sent": 0,
+    "r_rcvd": 0
+   },
+   "SITE-R2": {
+    "q_sent": 0,
+    "q_rcvd": 0,
+    "r_sent": 0,
+    "r_rcvd": 0
+   }
+  },
+  "debug": {
+   "HUB1": [],
+   "HUB2": [],
+   "SPOKE": [],
+   "SITE-R2": []
+  },
+  "hub1_routes_during": [
+   "10.3.10.0/24",
+   "10.3.20.0/23",
+   "192.168.23.0/30",
+   "192.168.34.0/30",
+   "3.3.3.3/32"
+  ],
+  "config": "S1",
+  "title": "eigrp stub",
+  "trigger": "A",
+  "trigger_desc": "HUB1-HUB2 link down (hub-side loss)"
+ },
+ {
+  "delta": {
+   "HUB1": {
+    "q_sent": 0,
+    "q_rcvd": 1,
+    "r_sent": 1,
+    "r_rcvd": 0
+   },
+   "HUB2": {
+    "q_sent": 0,
+    "q_rcvd": 1,
+    "r_sent": 1,
+    "r_rcvd": 0
+   },
+   "SPOKE": {
+    "q_sent": 2,
+    "q_rcvd": 0,
+    "r_sent": 0,
+    "r_rcvd": 2
+   },
+   "SITE-R2": {
+    "q_sent": 0,
+    "q_rcvd": 0,
+    "r_sent": 0,
+    "r_rcvd": 0
+   }
+  },
+  "debug": {
+   "HUB1": [
+    "*Dec  1 01:52:14.758: EIGRP: Received QUERY on Et0/1 - paklen 44 nbr 192.168.13.2",
+    "*Dec  1 01:52:14.768: EIGRP: Enqueueing REPLY on Et0/1 - paklen 0 nbr 192.168.13.2 tid 0 iidbQ un/rely 0/1 peerQ un/rely 0/0 serno 211-211",
+    "*Dec  1 01:52:14.770: EIGRP: Sending REPLY on Et0/1 - paklen 44 nbr 192.168.13.2 tid 0"
+   ],
+   "HUB2": [
+    "*Dec  1 01:52:14.760: EIGRP: Received QUERY on Et0/1 - paklen 44 nbr 192.168.23.2",
+    "*Dec  1 01:52:14.770: EIGRP: Enqueueing REPLY on Et0/1 - paklen 0 nbr 192.168.23.2 tid 0 iidbQ un/rely 0/1 peerQ un/rely 0/0 serno 185-185",
+    "*Dec  1 01:52:14.772: EIGRP: Sending REPLY on Et0/1 - paklen 44 nbr 192.168.23.2 tid 0"
+   ],
+   "SPOKE": [
+    "*Dec  1 01:52:14.756: EIGRP: Enqueueing QUERY on Et0/1 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 121-121",
+    "*Dec  1 01:52:14.757: EIGRP: Sending QUERY on Et0/1 - paklen 44 tid 0",
+    "*Dec  1 01:52:14.757: EIGRP: Enqueueing QUERY on Et0/2 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 121-121",
+    "*Dec  1 01:52:14.757: EIGRP: Enqueueing QUERY on Et0/3 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 121-121",
+    "*Dec  1 01:52:14.759: EIGRP: Sending QUERY on Et0/2 - paklen 44 tid 0",
+    "*Dec  1 01:52:14.771: EIGRP: Received REPLY on Et0/1 - paklen 44 nbr 192.168.13.1",
+    "*Dec  1 01:52:14.773: EIGRP: Received REPLY on Et0/2 - paklen 44 nbr 192.168.23.1"
+   ],
+   "SITE-R2": []
+  },
+  "hub1_routes_during": [
+   "10.2.0.0/24",
+   "10.3.10.0/24",
+   "10.3.20.0/23",
+   "192.168.23.0/30",
+   "192.168.34.0/30",
+   "2.2.2.2/32",
+   "3.3.3.3/32"
+  ],
+  "config": "S1",
+  "title": "eigrp stub",
+  "trigger": "B",
+  "trigger_desc": "SITE-R2 LAN down (branch-side loss)"
+ },
+ {
+  "delta": {
+   "HUB1": {
+    "q_sent": 0,
+    "q_rcvd": 0,
+    "r_sent": 0,
+    "r_rcvd": 0
+   },
+   "HUB2": {
+    "q_sent": 0,
+    "q_rcvd": 0,
+    "r_sent": 0,
+    "r_rcvd": 0
+   },
+   "SPOKE": {
+    "q_sent": 0,
+    "q_rcvd": 0,
+    "r_sent": 0,
+    "r_rcvd": 0
+   },
+   "SITE-R2": {
+    "q_sent": 0,
+    "q_rcvd": 0,
+    "r_sent": 0,
+    "r_rcvd": 0
+   }
+  },
+  "debug": {
+   "HUB1": [],
+   "HUB2": [],
+   "SPOKE": [],
+   "SITE-R2": []
+  },
+  "hub1_routes_during": [
+   "10.3.10.0/24",
+   "10.3.20.0/23",
+   "10.4.0.0/24",
+   "172.16.3.0/24",
+   "192.168.23.0/30",
+   "192.168.34.0/30",
+   "3.3.3.3/32",
+   "4.4.4.4/32"
+  ],
+  "config": "S6",
+  "title": "eigrp stub-site 100:1",
+  "trigger": "A",
+  "trigger_desc": "HUB1-HUB2 link down (hub-side loss)"
+ },
+ {
+  "delta": {
+   "HUB1": {
+    "q_sent": 1,
+    "q_rcvd": 2,
+    "r_sent": 2,
+    "r_rcvd": 1
+   },
+   "HUB2": {
+    "q_sent": 1,
+    "q_rcvd": 2,
+    "r_sent": 2,
+    "r_rcvd": 1
+   },
+   "SPOKE": {
+    "q_sent": 2,
+    "q_rcvd": 1,
+    "r_sent": 1,
+    "r_rcvd": 2
+   },
+   "SITE-R2": {
+    "q_sent": 1,
+    "q_rcvd": 0,
+    "r_sent": 0,
+    "r_rcvd": 1
+   }
+  },
+  "debug": {
+   "HUB1": [
+    "*Dec  1 01:54:28.701: EIGRP: Received QUERY on Et0/1 - paklen 44 nbr 192.168.13.2",
+    "*Dec  1 01:54:28.711: EIGRP: Enqueueing QUERY on Et0/1 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 238-238",
+    "*Dec  1 01:54:28.711: EIGRP: Enqueueing QUERY on Et0/2 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 238-238",
+    "*Dec  1 01:54:28.713: EIGRP: Sending QUERY on Et0/2 - paklen 44 tid 0",
+    "*Dec  1 01:54:28.713: EIGRP: Received QUERY on Et0/2 - paklen 44 nbr 192.168.12.2",
+    "*Dec  1 01:54:28.717: EIGRP: Received REPLY on Et0/2 - paklen 44 nbr 192.168.12.2",
+    "*Dec  1 01:54:28.717: EIGRP: Enqueueing REPLY on Et0/2 - paklen 0 nbr 192.168.12.2 tid 0 iidbQ un/rely 0/1 peerQ un/rely 0/0 serno 239-239",
+    "*Dec  1 01:54:28.720: EIGRP: Sending REPLY on Et0/2 - paklen 44 nbr 192.168.12.2 tid 0",
+    "*Dec  1 01:54:28.727: EIGRP: Enqueueing REPLY on Et0/1 - paklen 0 nbr 192.168.13.2 tid 0 iidbQ un/rely 0/1 peerQ un/rely 0/0 serno 240-240",
+    "*Dec  1 01:54:28.730: EIGRP: Sending REPLY on Et0/1 - paklen 44 nbr 192.168.13.2 tid 0"
+   ],
+   "HUB2": [
+    "*Dec  1 01:54:28.701: EIGRP: Received QUERY on Et0/1 - paklen 44 nbr 192.168.23.2",
+    "*Dec  1 01:54:28.711: EIGRP: Enqueueing QUERY on Et0/2 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 216-216",
+    "*Dec  1 01:54:28.711: EIGRP: Enqueueing QUERY on Et0/1 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 216-216",
+    "*Dec  1 01:54:28.712: EIGRP: Sending QUERY on Et0/2 - paklen 44 tid 0",
+    "*Dec  1 01:54:28.714: EIGRP: Received QUERY on Et0/2 - paklen 44 nbr 192.168.12.1",
+    "*Dec  1 01:54:28.714: EIGRP: Enqueueing REPLY on Et0/2 - paklen 0 nbr 192.168.12.1 tid 0 iidbQ un/rely 0/1 peerQ un/rely 1/0 serno 217-217",
+    "*Dec  1 01:54:28.717: EIGRP: Sending REPLY on Et0/2 - paklen 44 nbr 192.168.12.1 tid 0",
+    "*Dec  1 01:54:28.720: EIGRP: Received REPLY on Et0/2 - paklen 44 nbr 192.168.12.1",
+    "*Dec  1 01:54:28.730: EIGRP: Enqueueing REPLY on Et0/1 - paklen 0 nbr 192.168.23.2 tid 0 iidbQ un/rely 0/1 peerQ un/rely 0/0 serno 218-218",
+    "*Dec  1 01:54:28.732: EIGRP: Sending REPLY on Et0/1 - paklen 44 nbr 192.168.23.2 tid 0"
+   ],
+   "SPOKE": [
+    "*Dec  1 01:54:28.688: EIGRP: Received QUERY on Et0/3 - paklen 44 nbr 192.168.34.2",
+    "*Dec  1 01:54:28.699: EIGRP: Enqueueing QUERY on Et0/2 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 138-138",
+    "*Dec  1 01:54:28.699: EIGRP: Enqueueing QUERY on Et0/3 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 138-138",
+    "*Dec  1 01:54:28.699: EIGRP: Enqueueing QUERY on Et0/1 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 138-138",
+    "*Dec  1 01:54:28.700: EIGRP: Sending QUERY on Et0/2 - paklen 44 tid 0",
+    "*Dec  1 01:54:28.700: EIGRP: Sending QUERY on Et0/1 - paklen 44 tid 0",
+    "*Dec  1 01:54:28.730: EIGRP: Received REPLY on Et0/1 - paklen 44 nbr 192.168.13.1",
+    "*Dec  1 01:54:28.733: EIGRP: Received REPLY on Et0/2 - paklen 44 nbr 192.168.23.1",
+    "*Dec  1 01:54:28.743: EIGRP: Enqueueing REPLY on Et0/3 - paklen 0 nbr 192.168.34.2 tid 0 iidbQ un/rely 0/1 peerQ un/rely 0/0 serno 139-139",
+    "*Dec  1 01:54:28.746: EIGRP: Sending REPLY on Et0/3 - paklen 44 nbr 192.168.34.2 tid 0"
+   ],
+   "SITE-R2": [
+    "*Dec  1 01:54:28.686: EIGRP: Enqueueing QUERY on Et0/1 - paklen 0 tid 0 iidbQ un/rely 0/1 serno 99-99",
+    "*Dec  1 01:54:28.688: EIGRP: Sending QUERY on Et0/1 - paklen 44 tid 0",
+    "*Dec  1 01:54:28.746: EIGRP: Received REPLY on Et0/1 - paklen 44 nbr 192.168.34.1"
+   ]
+  },
+  "hub1_routes_during": [
+   "10.2.0.0/24",
+   "10.3.10.0/24",
+   "10.3.20.0/23",
+   "172.16.3.0/24",
+   "192.168.23.0/30",
+   "192.168.34.0/30",
+   "2.2.2.2/32",
+   "3.3.3.3/32",
+   "4.4.4.4/32"
+  ],
+  "config": "S6",
+  "title": "eigrp stub-site 100:1",
+  "trigger": "B",
+  "trigger_desc": "SITE-R2 LAN down (branch-side loss)"
+ }
+]

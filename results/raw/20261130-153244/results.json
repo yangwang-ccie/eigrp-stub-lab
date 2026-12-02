@@ -1,0 +1,216 @@
+[
+ {
+  "id": "S0",
+  "title": "无 stub（基线）",
+  "stub_lines": [],
+  "expect": {
+   "10.3.10.0/24": true,
+   "10.3.20.0/23": true,
+   "172.16.3.0/24": true,
+   "10.4.0.0/24": true,
+   "transit": true,
+   "stub_flag": null
+  },
+  "got": {
+   "10.3.10.0/24": true,
+   "10.3.20.0/23": true,
+   "172.16.3.0/24": true,
+   "10.4.0.0/24": true,
+   "transit": true,
+   "stub_flag": null
+  },
+  "pass": true,
+  "diff": [],
+  "suppressing_queries": false,
+  "observe": {
+   "10.3.20.0/24": false,
+   "10.3.21.0/24": false
+  }
+ },
+ {
+  "id": "S1",
+  "title": "eigrp stub（默认 = connected summary）",
+  "stub_lines": [
+   "eigrp stub"
+  ],
+  "expect": {
+   "10.3.10.0/24": true,
+   "10.3.20.0/23": true,
+   "172.16.3.0/24": false,
+   "10.4.0.0/24": false,
+   "transit": false,
+   "stub_flag": "CONNECTED SUMMARY"
+  },
+  "got": {
+   "10.3.10.0/24": true,
+   "10.3.20.0/23": true,
+   "172.16.3.0/24": false,
+   "10.4.0.0/24": false,
+   "transit": false,
+   "stub_flag": "CONNECTED SUMMARY"
+  },
+  "pass": true,
+  "diff": [],
+  "suppressing_queries": true,
+  "observe": {
+   "10.3.20.0/24": false,
+   "10.3.21.0/24": false
+  }
+ },
+ {
+  "id": "S2",
+  "title": "eigrp stub connected",
+  "stub_lines": [
+   "eigrp stub connected"
+  ],
+  "expect": {
+   "10.3.10.0/24": true,
+   "10.3.20.0/23": false,
+   "172.16.3.0/24": false,
+   "10.4.0.0/24": false,
+   "transit": false,
+   "stub_flag": "CONNECTED"
+  },
+  "got": {
+   "10.3.10.0/24": true,
+   "10.3.20.0/23": false,
+   "172.16.3.0/24": false,
+   "10.4.0.0/24": false,
+   "transit": false,
+   "stub_flag": "CONNECTED"
+  },
+  "pass": true,
+  "diff": [],
+  "suppressing_queries": true,
+  "observe": {
+   "10.3.20.0/24": true,
+   "10.3.21.0/24": true
+  }
+ },
+ {
+  "id": "S3",
+  "title": "eigrp stub connected static",
+  "stub_lines": [
+   "eigrp stub connected static"
+  ],
+  "expect": {
+   "10.3.10.0/24": true,
+   "10.3.20.0/23": false,
+   "172.16.3.0/24": true,
+   "10.4.0.0/24": false,
+   "transit": false,
+   "stub_flag": "CONNECTED STATIC"
+  },
+  "got": {
+   "10.3.10.0/24": true,
+   "10.3.20.0/23": false,
+   "172.16.3.0/24": true,
+   "10.4.0.0/24": false,
+   "transit": false,
+   "stub_flag": "CONNECTED STATIC"
+  },
+  "pass": true,
+  "diff": [],
+  "suppressing_queries": true,
+  "observe": {
+   "10.3.20.0/24": true,
+   "10.3.21.0/24": true
+  }
+ },
+ {
+  "id": "S4",
+  "title": "eigrp stub receive-only",
+  "stub_lines": [
+   "eigrp stub receive-only"
+  ],
+  "expect": {
+   "10.3.10.0/24": false,
+   "10.3.20.0/23": false,
+   "172.16.3.0/24": false,
+   "10.4.0.0/24": false,
+   "transit": false,
+   "stub_flag": "RECEIVE-ONLY"
+  },
+  "got": {
+   "10.3.10.0/24": false,
+   "10.3.20.0/23": false,
+   "172.16.3.0/24": false,
+   "10.4.0.0/24": false,
+   "transit": false,
+   "stub_flag": "RECEIVE-ONLY"
+  },
+  "pass": true,
+  "diff": [],
+  "suppressing_queries": true,
+  "observe": {
+   "10.3.20.0/24": false,
+   "10.3.21.0/24": false
+  }
+ },
+ {
+  "id": "S5",
+  "title": "eigrp stub connected summary leak-map LEAK",
+  "stub_lines": [
+   "eigrp stub connected summary leak-map LEAK"
+  ],
+  "expect": {
+   "10.3.10.0/24": true,
+   "10.3.20.0/23": true,
+   "172.16.3.0/24": false,
+   "10.4.0.0/24": false,
+   "transit": true,
+   "stub_flag": "CONNECTED SUMMARY LEAKMAP"
+  },
+  "got": {
+   "10.3.10.0/24": true,
+   "10.3.20.0/23": true,
+   "172.16.3.0/24": false,
+   "10.4.0.0/24": false,
+   "transit": true,
+   "stub_flag": "CONNECTED SUMMARY LEAKMAP"
+  },
+  "pass": true,
+  "diff": [],
+  "suppressing_queries": true,
+  "observe": {
+   "10.3.20.0/24": false,
+   "10.3.21.0/24": false
+  }
+ },
+ {
+  "id": "S6",
+  "title": "eigrp stub-site 100:1 + 两个 WAN 口 stub-site wan-interface",
+  "stub_lines": [
+   "eigrp stub-site 100:1",
+   "af-interface Ethernet0/1",
+   "stub-site wan-interface",
+   "exit-af-interface",
+   "af-interface Ethernet0/2",
+   "stub-site wan-interface",
+   "exit-af-interface"
+  ],
+  "expect": {
+   "10.3.10.0/24": true,
+   "10.3.20.0/23": true,
+   "172.16.3.0/24": true,
+   "10.4.0.0/24": true,
+   "transit": false,
+   "stub_flag": "ANY"
+  },
+  "got": {
+   "10.3.10.0/24": true,
+   "10.3.20.0/23": true,
+   "172.16.3.0/24": true,
+   "10.4.0.0/24": true,
+   "transit": false,
+   "stub_flag": "CONNECTED STATIC SUMMARY REDISTRIBUTED"
+  },
+  "pass": true,
+  "diff": [],
+  "suppressing_queries": true,
+  "observe": {
+   "10.3.20.0/24": false,
+   "10.3.21.0/24": false
+  }
+ }
+]
